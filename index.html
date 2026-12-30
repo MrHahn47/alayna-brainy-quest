@@ -370,6 +370,59 @@
           </button>
         </div>
 
+        <hr class="border-orange-100" />
+
+        <!-- Safe Point Redemption -->
+        <div class="space-y-2 bg-orange-50/70 p-3.5 rounded-2xl border border-orange-100">
+          <div class="flex items-center justify-between text-xs font-semibold text-stone-700">
+            <span><i class="fa-solid fa-gift text-rose-500 mr-1"></i> Redeem Prize / Deduct Points</span>
+            <span class="text-orange-600"><span id="modalCurrentPoints">0</span> pts</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="inputRedeemAmount" type="number" min="1" step="10" placeholder="Points"
+              class="flex-1 px-3 py-2 rounded-xl border border-orange-200 text-sm bg-white" />
+            <button onclick="redeemPoints()" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-semibold border-0 cursor-pointer">
+              Deduct
+            </button>
+          </div>
+        </div>
+
+        <!-- Change Parent PIN -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-stone-600">Change 4-Digit Parent PIN</label>
+          <div class="flex gap-2">
+            <input id="inputNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN"
+              class="flex-1 px-3 py-2 rounded-xl border border-orange-200 text-sm font-mono tracking-widest" />
+            <button onclick="changeParentPin()" class="px-4 py-2 rounded-xl bg-stone-800 text-white text-xs font-semibold border-0 cursor-pointer">
+              Update
+            </button>
+          </div>
+        </div>
+
+        <!-- Backup / Restore Save Code -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-stone-600">Backup / Restore Save Code</label>
+          <div class="flex gap-2">
+            <button onclick="exportSaveCode()" class="flex-1 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold border-0 cursor-pointer">
+              Copy Save Code
+            </button>
+            <button onclick="importSaveCode()" class="flex-1 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold border-0 cursor-pointer">
+              Load Save Code
+            </button>
+          </div>
+          <textarea id="saveCodeBox" rows="2" placeholder="Paste save code here..."
+            class="w-full p-2.5 rounded-xl border border-orange-200 text-xs font-mono"></textarea>
+        </div>
+
+        <p id="settingsFeedback" class="text-xs text-emerald-600 font-medium text-center min-h-[16px] m-0"></p>
+
+        <button onclick="resetAllProgress()" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold border-0 cursor-pointer">
+          Reset All Progress
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Avatar Picker Modal -->
   <div id="avatarModal" class="fixed inset-0 z-50 bg-stone-900/40 hidden items-center justify-center p-4">
     <div class="soft-card max-w-sm w-full rounded-3xl p-6 space-y-4 pop-in">
