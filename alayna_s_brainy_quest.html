@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alayna's Brainy Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --peach-soft: #ffedd5;
+      --pink-soft: #fce7f3;
+      --coral-accent: #f97316;
+      --rose-accent: #ec4899;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(254, 215, 170, 0.65) 0%, transparent 45%),
+        linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
+      color: #292524;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    .soft-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 146, 60, 0.22);
+      box-shadow: 0 10px 30px -12px rgba(249, 115, 22, 0.16);
+    }
+    .pastel-grad {
+      background: linear-gradient(135deg, #fb7185 0%, #fb923c 100%);
+      color: #ffffff;
+    }
+    .pastel-grad-soft {
+      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 100%);
+    }
+    .option-btn {
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .option-btn:active {
+      transform: scale(0.985);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in {
+      animation: popIn 0.25s ease-out forwards;
+    }
+
+    /* Offline-safe fallback styles if Tailwind CDN is blocked or slow */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-md { max-width: 28rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-2 { gap: 0.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-orange-100">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button onclick="openAvatarModal()" title="Change Avatar"
+          id="headerAvatar"
+          class="w-11 h-11 rounded-2xl pastel-grad flex items-center justify-center shadow-sm border-0 cursor-pointer text-xl transition active:scale-95">
+          <i class="fa-solid fa-sparkles text-lg"></i>
+        </button>
+        <button onclick="goHome()" class="text-left group bg-transparent border-0 cursor-pointer p-0">
+          <h1 class="font-display text-lg sm:text-xl font-bold text-stone-800 leading-tight m-0">
+            Alayna's Brainy Quest
+          </h1>
+          <p class="text-xs text-stone-500 m-0">Year 3 &amp; 4 International Hub</p>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold">
+          <i class="fa-solid fa-star text-amber-500"></i>
+          <span id="headerPoints">0</span> pts
+        </div>
+        <button onclick="toggleSound()" id="soundBtn" title="Toggle Sound"
+          class="p-2.5 rounded-xl bg-white border border-orange-200 text-stone-600 cursor-pointer">
+          <i id="soundIcon" class="fa-solid fa-volume-high text-rose-500"></i>
+        </button>
+        <button onclick="openSettingsModal()" title="Parent Settings &amp; Save/Load"
+          class="p-2.5 rounded-xl bg-white border border-orange-200 text-stone-600 cursor-pointer">
+          <i class="fa-solid fa-sliders text-orange-500"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="space-y-6 pop-in">
+
+      <!-- Prize & Garden Summary Card -->
+      <div class="soft-card rounded-3xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">
+                <i class="fa-solid fa-gift"></i> Prize Goal
+              </span>
+              <h2 id="prizeTitleDisplay" class="font-display text-xl sm:text-2xl font-bold text-stone-800 mt-1.5 mb-0">
+                Ice Cream &amp; Movie Night
+              </h2>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-2xl font-bold text-orange-600">
+                <span id="totalPointsDisplay">0</span> <span class="text-sm font-normal text-stone-500">/ <span id="prizeGoalDisplay">500</span> pts</span>
+              </div>
+              <p id="saveStatusText" class="text-xs text-emerald-600 font-medium m-0">
+                <i class="fa-solid fa-check-circle"></i> Auto-saved on iPad
+              </p>
+            </div>
+          </div>
+
+          <div class="w-full h-4 rounded-full bg-orange-100 overflow-hidden p-0.5">
+            <div id="prizeProgressBar" class="h-full rounded-full pastel-grad transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+            <span id="prizeRemainingText">500 points left to unlock your prize!</span>
+            <button onclick="openSettingsModal()" class="text-rose-600 font-semibold bg-transparent border-0 cursor-pointer p-0">
+              Edit prize goal
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Garden / Badges -->
+        <div class="rounded-2xl pastel-grad-soft p-4 border border-orange-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-semibold text-stone-800 text-sm">
+              <i class="fa-solid fa-seedling text-emerald-600 mr-1"></i> Badge Garden
+            </span>
+            <span id="badgeCountText" class="text-xs font-bold text-rose-600">0 / 8</span>
+          </div>
+          <div id="gardenBadges" class="grid grid-cols-4 gap-2 text-center"></div>
+        </div>
+      </div>
+
+      <!-- Resume In-Progress Session Banner -->
+      <div id="resumeBanner" class="hidden soft-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div>
+            <p class="font-semibold text-stone-800 text-sm m-0">Saved Quest Ready to Resume</p>
+            <p id="resumeDetails" class="text-xs text-stone-500 m-0"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="discardSavedSession()" class="px-3 py-2 rounded-xl text-xs font-semibold text-stone-600 bg-stone-100 border-0 cursor-pointer">
+            Discard
+          </button>
+          <button onclick="resumeSession()" class="px-4 py-2 rounded-xl pastel-grad text-xs font-semibold border-0 cursor-pointer">
+            Resume Quest
+          </button>
+        </div>
+      </div>
+
+      <!-- Subject Tabs -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h3 class="font-display text-xl font-bold text-stone-800 m-0">Choose a Subject</h3>
+          <p class="text-xs sm:text-sm text-stone-500 m-0">Start on Easy (5 Qs). Score 5/5 for Medium (10 Qs) &amp; 4/5 for Hard (15 Qs).</p>
+        </div>
+        <div id="subjectTabs" class="flex flex-wrap gap-1.5 bg-white/80 p-1 rounded-2xl border border-orange-100"></div>
+      </div>
+
+      <!-- Subject Cards Grid -->
+      <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- QUIZ / QUEST VIEW -->
+    <section id="quizView" class="hidden space-y-5 pop-in">
+      <div class="soft-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="saveAndExitQuiz()" class="px-3 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold border-0 cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i> Save &amp; Exit
+          </button>
+          <div>
+            <p id="quizSubjectLabel" class="font-display font-bold text-stone-800 text-sm sm:text-base m-0"></p>
+            <p id="quizProgressLabel" class="text-xs text-stone-500 m-0"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">
+            Score: <span id="quizScore">0</span>
+          </div>
+          <div id="timerPill" class="px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-mono text-sm font-bold flex items-center gap-1.5">
+            <i class="fa-regular fa-clock"></i> <span id="timerText">45</span>s
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full h-2.5 rounded-full bg-orange-100 overflow-hidden">
+        <div id="quizBar" class="h-full pastel-grad transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="soft-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="questionTopicTag" class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-100 text-orange-700"></span>
+          <span class="text-xs text-stone-400">Freshly shuffled set</span>
+        </div>
+
+        <h2 id="questionPrompt" class="font-display text-lg sm:text-2xl font-semibold text-stone-800 leading-snug m-0"></h2>
+
+        <div id="passageBox" class="hidden rounded-2xl bg-orange-50/80 border border-orange-200 p-4 text-sm sm:text-base text-stone-700 leading-relaxed italic"></div>
+
+        <div id="optionsList" class="grid grid-cols-1 gap-3"></div>
+
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 border space-y-3">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"></div>
+            <div>
+              <p id="feedbackHeading" class="font-display font-bold text-sm sm:text-base m-0"></p>
+              <p id="feedbackText" class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed m-0"></p>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl pastel-grad font-semibold text-sm border-0 cursor-pointer flex items-center gap-2">
+              <span>Next Question</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="hidden max-w-xl mx-auto pop-in">
+      <div class="soft-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <div class="w-20 h-20 mx-auto rounded-3xl pastel-grad flex items-center justify-center text-3xl shadow-md">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div>
+          <h2 id="summaryTitle" class="font-display text-2xl sm:text-3xl font-bold text-stone-800 m-0"></h2>
+          <p id="summarySubtitle" class="text-sm text-stone-500 mt-1 m-0"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 bg-orange-50 rounded-2xl p-4 border border-orange-100">
+          <div>
+            <p class="text-xs text-stone-500 m-0">Score</p>
+            <p id="summaryScore" class="font-display text-xl font-bold text-stone-800 m-0"></p>
+          </div>
+          <div>
+            <p class="text-xs text-stone-500 m-0">Points Earned</p>
+            <p id="summaryPoints" class="font-display text-xl font-bold text-orange-600 m-0"></p>
+          </div>
+          <div>
+            <p class="text-xs text-stone-500 m-0">Unlock Status</p>
+            <p id="summaryUnlock" class="font-display text-sm font-bold text-emerald-600 mt-1 m-0"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button onclick="goHome()" class="px-5 py-3 rounded-2xl bg-stone-100 text-stone-700 font-semibold text-sm border-0 cursor-pointer">
+            Back to Dashboard
+          </button>
+          <button onclick="replayCurrentLevel()" class="px-5 py-3 rounded-2xl pastel-grad font-semibold text-sm border-0 cursor-pointer">
+            Play New Set
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Parent Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 bg-stone-900/40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-md w-full rounded-3xl p-6 space-y-4 pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-stone-800 m-0">
+          <i class="fa-solid fa-lock text-rose-500 mr-1.5"></i> Parent Settings &amp; Save
+        </h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 border-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="pinGateSection" class="space-y-3 py-2">
+        <p class="text-xs text-stone-500 m-0">Enter your 4-digit Parent PIN to edit prize settings, redeem points, or change backups.</p>
+        <input id="inputPinAttempt" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN"
+          onkeydown="if(event.key==='Enter') unlockParentSettings()"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-center text-lg tracking-widest font-mono" />
+        <button onclick="unlockParentSettings()" class="w-full py-2.5 rounded-xl pastel-grad font-semibold text-sm border-0 cursor-pointer">
+          Unlock Settings
+        </button>
+        <p id="pinErrorText" class="text-xs text-rose-600 text-center min-h-[16px] m-0"></p>
+      </div>
+
+      <!-- Unlocked Settings Content -->
+      <div id="settingsContent" class="hidden space-y-4">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold text-stone-600 m-0">Choose Avatar</p>
+          <div id="settingsAvatarGrid" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <hr class="border-orange-100" />
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Prize Name</label>
+            <input id="inputPrizeName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Prize Point Goal</label>
+            <input id="inputPrizeGoal" type="number" min="50" step="25" class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm" />
+          </div>
+          <button onclick="savePrizeSettings()" class="w-full py-2.5 rounded-xl pastel-grad font-semibold text-sm border-0 cursor-pointer">
+            Save Prize Settings
+          </button>
+        </div>
+
+  <!-- Avatar Picker Modal -->
+  <div id="avatarModal" class="fixed inset-0 z-50 bg-stone-900/40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-sm w-full rounded-3xl p-6 space-y-4 pop-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-stone-800 m-0">Pick Your Avatar</h3>
+        <button onclick="closeAvatarModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 border-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="avatarPickerGrid" class="grid grid-cols-4 gap-2.5"></div>
+      <button onclick="resetAvatarToDefault()" class="w-full py-2.5 rounded-xl bg-stone-100 text-stone-600 text-xs font-semibold border-0 cursor-pointer">
+        Use Default Sparkles
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'alaynas_brainy_quest_v1';
+    const TIMER_SECONDS = 45;
+    const AVATARS = ['🦁', '🐼', '🦄', '🚀', '🐸', '🌟', '🦊', '🐱', '🦖', '🐧', '🦋', '🐻'];
+
+    const SUBJECTS = [
+      { id: 'science', name: 'Science', icon: 'fa-flask', color: 'text-rose-500 bg-rose-50', desc: 'Ecosystems, matter, forces & human body' },
+      { id: 'maths', name: 'Maths', icon: 'fa-calculator', color: 'text-orange-500 bg-orange-50', desc: 'Fractions, multiplication, geometry & word problems' },
+      { id: 'english', name: 'English', icon: 'fa-book-open', color: 'text-purple-500 bg-purple-50', desc: 'Grammar, vocabulary, spelling & reading snippets' },
+      { id: 'history_geo', name: 'Geography & History', icon: 'fa-earth-americas', color: 'text-amber-600 bg-amber-50', desc: 'Continents, maps, ancient civilisations & trade' },
+      { id: 'logic', name: 'Logic & Riddles', icon: 'fa-lightbulb', color: 'text-pink-500 bg-pink-50', desc: 'Patterns, deduction, lateral thinking & puzzles' }
+    ];
+
+    const LEVELS = [
+      { key: 'easy', label: 'Easy', count: 5, pointsPerQ: 10 },
+      { key: 'medium', label: 'Medium', count: 10, pointsPerQ: 15 },
+      { key: 'hard', label: 'Hard', count: 15, pointsPerQ: 20 }
+    ];
+
+    const BADGES = [
+      { id: 'first_win', icon: '🌱', title: 'First Bloom' },
+      { id: 'sci_pro', icon: '🔬', title: 'Lab Star' },
+      { id: 'math_pro', icon: '➗', title: 'Number Ace' },
+      { id: 'eng_pro', icon: '📚', title: 'Word Wizard' },
+      { id: 'geo_pro', icon: '🧭', title: 'Explorer' },
+      { id: 'logic_pro', icon: '🧩', title: 'Puzzle Whiz' },
+      { id: 'med_unlock', icon: '🥈', title: 'Level Up' },
+      { id: 'hard_unlock', icon: '🥇', title: 'Master Mind' },
+      { id: 'prize_goal', icon: '👑', title: 'Prize Champ' }
+    ];
+
+    const QUESTION_BANK = {
+      science: [
+        { topic: 'States of Matter', q: 'When liquid water is heated in a kettle and turns into steam, what process is happening?', opts: ['Condensation', 'Evaporation', 'Freezing', 'Melting'], ans: 1, exp: 'Evaporation happens when liquid gains heat and turns into gas.' },
+        { topic: 'Plants', q: 'Which part of a plant absorbs water and minerals from the soil?', opts: ['Petals', 'Roots', 'Stem', 'Leaves'], ans: 1, exp: 'Roots anchor the plant and take in water and nutrients.' },
+        { topic: 'Forces', q: 'Which surface creates the MOST friction for a rolling toy car?', opts: ['Smooth glass', 'Polished marble', 'Rough carpet', 'Ice rink'], ans: 2, exp: 'Rough textures have more bumps, increasing friction.' },
+        { topic: 'Light', q: 'Why do we see lightning before hearing thunder during a storm?', opts: ['Sound is heavier', 'Light travels faster than sound', 'Thunder starts later', 'Clouds block sound'], ans: 1, exp: 'Light travels much faster through air than sound waves.' },
+        { topic: 'Animals', q: 'A frog starts as a tadpole in water and grows lungs to live on land. This is called:', opts: ['Migration', 'Metamorphosis', 'Hibernation', 'Camouflage'], ans: 1, exp: 'Metamorphosis is a big body change during an animal’s life cycle.' },
+        { topic: 'Magnets', q: 'What happens when you bring the North pole of one magnet close to the North pole of another?', opts: ['They attract', 'They repel', 'They melt', 'Nothing happens'], ans: 1, exp: 'Like poles repel each other; opposite poles attract.' },
+        { topic: 'Digestive System', q: 'Which organ mostly absorbs nutrients from digested food into the blood?', opts: ['Stomach', 'Small intestine', 'Windpipe', 'Heart'], ans: 1, exp: 'The small intestine is lined to absorb nutrients into the bloodstream.' },
+        { topic: 'Sound', q: 'How is sound produced by a vibrating guitar string?', opts: ['It creates heat', 'It pushes air particles in waves', 'It makes light', 'It removes gravity'], ans: 1, exp: 'Vibrations push air into sound waves that reach our ears.' },
+        { topic: 'Earth & Space', q: 'How long does it take Earth to complete one full orbit around the Sun?', opts: ['24 hours', '7 days', 'About 365 days', '28 days'], ans: 2, exp: 'One revolution around the Sun is one year (about 365 days).' },
+        { topic: 'Materials', q: 'Which material is best for making a rain jacket?', opts: ['Cotton', 'Waterproof polyester', 'Cardboard', 'Tissue paper'], ans: 1, exp: 'Waterproof fabric repels rain and keeps you dry.' }
+      ],
+      maths: [
+        { topic: 'Fractions', q: 'Which fraction is equivalent to 1/2?', opts: ['2/6', '3/6', '3/4', '1/4'], ans: 1, exp: '3 out of 6 is half of 6, so 3/6 = 1/2.' },
+        { topic: 'Multiplication', q: 'A bakery packs 8 muffins in each box. How many muffins are in 7 boxes?', opts: ['48', '54', '56', '64'], ans: 2, exp: '8 × 7 = 56 muffins.' },
+        { topic: 'Time', q: 'A lesson starts at 9:35 AM and lasts 45 minutes. What time does it end?', opts: ['10:10 AM', '10:20 AM', '10:30 AM', '10:15 AM'], ans: 1, exp: '9:35 + 25 mins = 10:00; + 20 mins = 10:20 AM.' },
+        { topic: 'Perimeter', q: 'A rectangle has length 9 cm and width 4 cm. What is its perimeter?', opts: ['13 cm', '26 cm', '36 cm', '22 cm'], ans: 1, exp: 'Perimeter = 2 × (9 + 4) = 26 cm.' },
+        { topic: 'Place Value', q: 'In the number 4,829, what is the value of the digit 8?', opts: ['8', '80', '800', '8,000'], ans: 2, exp: 'The 8 is in the hundreds place, so it equals 800.' },
+        { topic: 'Division', q: '96 stickers are shared equally among 4 friends. How many does each get?', opts: ['22', '24', '26', '18'], ans: 1, exp: '96 ÷ 4 = 24 stickers.' },
+        { topic: 'Decimals', q: 'Which decimal is the largest?', opts: ['0.45', '0.5', '0.09', '0.38'], ans: 1, exp: '0.5 is five-tenths, which is greater than 0.45.' },
+        { topic: 'Angles', q: 'How many right angles make a full turn (360°)?', opts: ['2', '3', '4', '6'], ans: 2, exp: 'Each right angle is 90°, and 4 × 90° = 360°.' },
+        { topic: 'Rounding', q: 'What is 674 rounded to the nearest ten?', opts: ['670', '680', '700', '600'], ans: 0, exp: 'The ones digit is 4 (< 5), so it rounds down to 670.' },
+        { topic: 'Word Problems', q: 'Alayna has £20. She buys a book for £6.50. How much change does she get?', opts: ['£14.50', '£13.50', '£12.50', '£13.00'], ans: 1, exp: '£20.00 - £6.50 = £13.50.' }
+      ],
+      english: [
+        { topic: 'Grammar • Fronted Adverbials', q: 'Which sentence correctly uses a comma after a fronted adverbial?', opts: ['Quickly the rabbit hopped away.', 'Quickly, the rabbit hopped away.', 'Quickly the rabbit, hopped away.', 'Quickly the, rabbit hopped away.'], ans: 1, exp: 'In British curriculum grammar, a fronted adverbial ("Quickly") at the start of a sentence is followed by a comma.' },
+        { topic: 'Spelling • Homophones', q: 'Choose the correct word: "The children put ___ coats on before going outside."', opts: ['there', 'their', 'they\'re', 'thier'], ans: 1, exp: '"Their" shows belonging (the coats belong to the children).' },
+        { topic: 'Vocabulary • Synonyms', q: 'Which word is the BEST synonym for "enormous"?', opts: ['Tiny', 'Gigantic', 'Fragile', 'Gentle'], ans: 1, exp: 'Gigantic means very large, just like enormous.' },
+        { topic: 'Grammar • Punctuation', q: 'Which sentence uses an apostrophe for possession correctly?', opts: ['The girls bag was blue.', 'The girl\'s bag was blue.', 'The girls\'s bag was blue.', 'The girl bag\'s was blue.'], ans: 1, exp: 'For one girl owning a bag, we write "girl\'s".' },
+        { topic: 'Spelling • Year 3/4 List', q: 'Which spelling is CORRECT?', opts: ['becuase', 'believe', 'recieve', 'definately'], ans: 1, exp: '"Believe" follows the i-before-e rule (and is on the UK Year 3/4 spelling list).' },
+        { topic: 'Reading Comprehension', passage: 'Maya noticed dark clouds gathering over the park, so she packed her sketchbook and hurried under the gazebo just as the first raindrops began to tap on the wooden roof.', q: 'Why did Maya hurry under the gazebo?', opts: ['To meet her friends for lunch', 'To shelter from the approaching rain', 'To look for a lost pencil', 'To watch the sunset'], ans: 1, exp: 'The dark clouds and first raindrops show she wanted to stay dry.' },
+        { topic: 'Reading Comprehension', passage: 'Even though the lantern flickered in the cool breeze, Oliver carefully stepped along the winding garden path. He was determined to find the hedgehog before it disappeared into the bushes.', q: 'What does the word "determined" tell us about Oliver?', opts: ['He was feeling sleepy', 'He wanted to give up', 'He was strongly focused on finding the hedgehog', 'He was afraid of the dark'], ans: 2, exp: 'Being determined means trying hard and not giving up easily.' },
+        { topic: 'Vocabulary • Prefixes', q: 'Adding the prefix "un-" to the word "happy" changes its meaning to:', opts: ['Very happy', 'Not happy', 'Happy again', 'Happily'], ans: 1, exp: 'The prefix "un-" means "not" or the opposite.' },
+        { topic: 'Grammar • Conjunctions', q: 'Choose the best subordinating conjunction: "We stayed indoors ___ it was raining heavily."', opts: ['because', 'but', 'and', 'or'], ans: 0, exp: '"Because" introduces the reason why they stayed indoors.' },
+        { topic: 'Reading Comprehension', passage: 'Every Friday afternoon, the school library held a "Quiet Corner" hour. Pupils curled up on bright cushions with comics, atlases, or adventure novels, and the only sound was the soft turning of pages.', q: 'What was the main atmosphere in the library on Friday afternoons?', opts: ['Noisy and rushed', 'Calm and peaceful', 'Cold and empty', 'Busy and loud'], ans: 1, exp: 'The clues "Quiet Corner", "curled up", and "soft turning of pages" show it was calm and peaceful.' }
+      ],
+      history_geo: [
+        { topic: 'Continents', q: 'Which continent is home to both Egypt and Kenya?', opts: ['Asia', 'Africa', 'Europe', 'South America'], ans: 1, exp: 'Both Egypt and Kenya are in Africa.' },
+        { topic: 'Maps', q: 'If you are facing North and turn 90° clockwise, which direction do you face?', opts: ['West', 'South', 'East', 'North-West'], ans: 2, exp: 'Clockwise from North goes to East.' },
+        { topic: 'Ancient History', q: 'Ancient Egyptians built pyramids mainly as:', opts: ['Markets', 'Tombs for pharaohs', 'Libraries', 'Ports'], ans: 1, exp: 'Pyramids were royal tombs built for pharaohs.' },
+        { topic: 'Climate', q: 'Places near the Equator are generally:', opts: ['Very cold all year', 'Warm all year', 'Covered in glaciers', 'Dark for 6 months'], ans: 1, exp: 'The Equator receives direct sunlight most of the year.' },
+        { topic: 'Geography', q: 'What is a narrow strip of land connecting two larger land areas called?', opts: ['Archipelago', 'Isthmus', 'Peninsula', 'Delta'], ans: 1, exp: 'An isthmus connects two larger landmasses.' },
+        { topic: 'Trade & Culture', q: 'Historically, why did cities grow along major rivers like the Nile?', opts: ['No trees', 'Water, farming & transport', 'No animals', 'Extra cold air'], ans: 1, exp: 'Rivers provided fresh water, fertile soil, and trade routes.' },
+        { topic: 'Oceans', q: 'Which ocean is the largest on Earth?', opts: ['Indian Ocean', 'Atlantic Ocean', 'Pacific Ocean', 'Arctic Ocean'], ans: 2, exp: 'The Pacific Ocean covers more area than any other ocean.' },
+        { topic: 'Time Zones', q: 'Why do different countries have different local times?', opts: ['Earth is flat', 'Earth rotates as it orbits', 'Moon blocks clocks', 'Seasons change hours'], ans: 1, exp: 'As Earth rotates, sunlight hits different places at different times.' }
+      ],
+      logic: [
+        { topic: 'Sequences', q: 'What comes next in the pattern: 2, 6, 12, 20, 30, ___?', opts: ['36', '40', '42', '48'], ans: 2, exp: 'Differences are +4, +6, +8, +10, so next is +12 = 42.' },
+        { topic: 'Deduction', q: 'Mia is taller than Leo. Sam is shorter than Leo. Who is the tallest?', opts: ['Leo', 'Sam', 'Mia', 'Cannot tell'], ans: 2, exp: 'Mia > Leo > Sam, so Mia is tallest.' },
+        { topic: 'Riddles', q: 'I have keys but no locks, space but no room, and you can enter but not go outside. What am I?', opts: ['A map', 'A keyboard', 'A castle', 'A suitcase'], ans: 1, exp: 'A computer/tablet keyboard!' },
+        { topic: 'Balance', q: 'If 2 apples = 6 grapes, how many grapes equal 5 apples?', opts: ['12', '15', '18', '20'], ans: 1, exp: '1 apple = 3 grapes, so 5 apples = 15 grapes.' },
+        { topic: 'Odd One Out', q: 'Which word does NOT belong with the others?', opts: ['Triangle', 'Square', 'Sphere', 'Pentagon'], ans: 2, exp: 'A sphere is a 3D shape; the others are 2D polygons.' },
+        { topic: 'Logic Grid', q: 'Three boxes are labelled Apples, Oranges, and Mixed, all wrong. If you pick from Mixed and get an apple, what is in that box?', opts: ['Oranges', 'Apples', 'Mixed', 'Empty'], ans: 1, exp: 'Since all labels are wrong, the box with an apple must be Apples.' },
+        { topic: 'Number Puzzle', q: 'I double a number and add 5 to get 21. What was my starting number?', opts: ['8', '13', '16', '11'], ans: 0, exp: '21 - 5 = 16; half of 16 is 8.' },
+        { topic: 'Calendar Logic', q: 'If today is Wednesday, what day will it be 10 days from now?', opts: ['Friday', 'Saturday', 'Sunday', 'Monday'], ans: 1, exp: '7 days = Wednesday; +3 days = Saturday.' }
+      ]
+    };
+
+    function defaultState() {
+      const unlocks = {};
+      SUBJECTS.forEach(s => {
+        unlocks[s.id] = { easy: true, medium: false, hard: false, best: { easy: 0, medium: 0, hard: 0 } };
+      });
+      return {
+        points: 0,
+        avatar: null,
+        prizeName: 'Ice Cream & Movie Night',
+        prizeGoal: 500,
+        parentPin: '1234',
+        badges: [],
+        unlocks,
+        activeSession: null
+      };
+    }
+
+    let state = loadState();
+    let activeTab = 'all';
+    let currentSession = null;
+    let timerInterval = null;
+    let soundEnabled = true;
+    let synth = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return { ...def, ...parsed, unlocks: { ...def.unlocks, ...(parsed.unlocks || {}) } };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById('saveStatusText');
+        if (el) el.innerHTML = '<i class="fa-solid fa-check-circle"></i> Auto-saved on iPad';
+      } catch (e) {
+        console.warn('Save failed:', e);
+      }
+    }
+
+    function playTone(kind) {
+      if (!soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context.state !== 'running') Tone.start();
+        if (!synth) synth = new Tone.Synth().toDestination();
+        if (kind === 'ok') synth.triggerAttackRelease('C6', '16n');
+        if (kind === 'bad') synth.triggerAttackRelease('A2', '12n');
+        if (kind === 'win') synth.triggerAttackRelease('G5', '8n');
+      } catch {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').className = soundEnabled
+        ? 'fa-solid fa-volume-high text-rose-500'
+        : 'fa-solid fa-volume-xmark text-stone-400';
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionSet(subjectId, count) {
+      const pool = QUESTION_BANK[subjectId];
+      const set = [];
+      while (set.length < count) {
+        const batch = shuffle(pool);
+        for (const item of batch) {
+          if (set.length >= count) break;
+          const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+          const shuffledOpts = shuffle(indexed);
+          set.push({
+            topic: item.topic,
+            q: item.q,
+            passage: item.passage || null,
+            opts: shuffledOpts.map(o => o.text),
+            ans: shuffledOpts.findIndex(o => o.isCorrect),
+            exp: item.exp
+          });
+        }
+      }
+      return set;
+    }
+
+    function renderDashboard() {
+      const headerAvatar = document.getElementById('headerAvatar');
+      if (headerAvatar) {
+        headerAvatar.innerHTML = state.avatar
+          ? state.avatar
+          : '<i class="fa-solid fa-sparkles text-lg"></i>';
+      }
+      document.getElementById('headerPoints').textContent = state.points;
+      document.getElementById('totalPointsDisplay').textContent = state.points;
+      document.getElementById('prizeGoalDisplay').textContent = state.prizeGoal;
+      document.getElementById('prizeTitleDisplay').textContent = state.prizeName;
+
+      const pct = Math.min(100, Math.round((state.points / Math.max(1, state.prizeGoal)) * 100));
+      document.getElementById('prizeProgressBar').style.width = pct + '%';
+      const rem = Math.max(0, state.prizeGoal - state.points);
+      document.getElementById('prizeRemainingText').textContent =
+        rem === 0 ? 'Prize goal reached!' : `${rem} points left to unlock your prize!`;
+
+      if (state.points >= state.prizeGoal) awardBadge('prize_goal');
+
+      document.getElementById('badgeCountText').textContent = `${state.badges.length} / ${BADGES.length}`;
+      document.getElementById('gardenBadges').innerHTML = BADGES.map(b => {
+        const earned = state.badges.includes(b.id);
+        return `
+          <div title="${b.title}" class="rounded-xl p-2 ${earned ? 'bg-white shadow-sm' : 'bg-white/50 opacity-50'}">
+            <div class="text-xl">${b.icon}</div>
+            <div class="text-[10px] font-medium text-stone-600 truncate mt-0.5">${b.title}</div>
+          </div>`;
+      }).join('');
+
+      const banner = document.getElementById('resumeBanner');
+      if (state.activeSession) {
+        const subj = SUBJECTS.find(s => s.id === state.activeSession.subjectId);
+        const lvl = LEVELS.find(l => l.key === state.activeSession.levelKey);
+        document.getElementById('resumeDetails').textContent =
+          `${subj.name} • ${lvl.label} (Question ${state.activeSession.index + 1} of ${state.activeSession.questions.length})`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const tabDefs = [{ id: 'all', name: 'All' }, ...SUBJECTS.map(s => ({ id: s.id, name: s.name.split(' ')[0] }))];
+      document.getElementById('subjectTabs').innerHTML = tabDefs.map(t => `
+        <button onclick="setTab('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border-0 cursor-pointer ${
+          activeTab === t.id ? 'pastel-grad' : 'bg-transparent text-stone-600'
+        }">${t.name}</button>
+      `).join('');
+
+      const visible = activeTab === 'all' ? SUBJECTS : SUBJECTS.filter(s => s.id === activeTab);
+      document.getElementById('subjectsGrid').innerHTML = visible.map(subj => {
+        const u = state.unlocks[subj.id];
+        return `
+          <div class="soft-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl ${subj.color} flex items-center justify-center text-xl flex-shrink-0">
+                <i class="fa-solid ${subj.icon}"></i>
+              </div>
+              <div>
+                <h4 class="font-display text-lg font-bold text-stone-800 m-0">${subj.name}</h4>
+                <p class="text-xs text-stone-500 mt-0.5 m-0">${subj.desc}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              ${LEVELS.map(lvl => {
+                const unlocked = u[lvl.key];
+                const best = u.best[lvl.key] || 0;
+                return `
+                  <button ${unlocked ? `onclick="startQuest('${subj.id}', '${lvl.key}')"` : 'disabled'}
+                    class="p-3 rounded-2xl border text-left ${
+                      unlocked
+                        ? 'bg-white border-orange-200 cursor-pointer'
+                        : 'bg-stone-50 border-stone-200 opacity-60 cursor-not-allowed'
+                    }">
+                    <div class="flex items-center justify-between">
+                      <span class="font-display font-bold text-xs text-stone-800">${lvl.label}</span>
+                      <i class="fa-solid ${unlocked ? 'fa-play text-rose-500' : 'fa-lock text-stone-400'} text-[10px]"></i>
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-1 mb-0">${lvl.count} Qs</p>
+                    <p class="text-[10px] font-semibold text-orange-600 mt-0.5 mb-0">Best: ${best}/${lvl.count}</p>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setTab(id) {
+      activeTab = id;
+      renderDashboard();
+    }
+
+    function startQuest(subjectId, levelKey) {
+      const lvl = LEVELS.find(l => l.key === levelKey);
+      currentSession = {
+        subjectId,
+        levelKey,
+        questions: buildQuestionSet(subjectId, lvl.count),
+        index: 0,
+        score: 0,
+        answered: false
+      };
+      state.activeSession = currentSession;
+      saveState();
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function resumeSession() {
+      if (!state.activeSession) return;
+      currentSession = state.activeSession;
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function discardSavedSession() {
+      state.activeSession = null;
+      saveState();
+      renderDashboard();
+    }
+
+    function saveAndExitQuiz() {
+      clearInterval(timerInterval);
+      if (currentSession) {
+        state.activeSession = currentSession;
+        saveState();
+      }
+      goHome();
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      showView('dashboardView');
+      renderDashboard();
+    }
+
+    function showView(id) {
+      ['dashboardView', 'quizView', 'summaryView'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      clearInterval(timerInterval);
+      const s = currentSession;
+      const subj = SUBJECTS.find(x => x.id === s.subjectId);
+      const lvl = LEVELS.find(x => x.key === s.levelKey);
+      const q = s.questions[s.index];
+
+      s.answered = false;
+      document.getElementById('quizSubjectLabel').textContent = `${subj.name} • ${lvl.label}`;
+      document.getElementById('quizProgressLabel').textContent = `Question ${s.index + 1} of ${s.questions.length}`;
+      document.getElementById('quizScore').textContent = s.score;
+      document.getElementById('quizBar').style.width = `${(s.index / s.questions.length) * 100}%`;
+      document.getElementById('questionTopicTag').textContent = q.topic;
+      document.getElementById('questionPrompt').textContent = q.q;
+      const passageBox = document.getElementById('passageBox');
+      if (q.passage) {
+        passageBox.textContent = q.passage;
+        passageBox.classList.remove('hidden');
+      } else {
+        passageBox.classList.add('hidden');
+        passageBox.textContent = '';
+      }
+      document.getElementById('feedbackBox').classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('optionsList').innerHTML = q.opts.map((opt, i) => `
+        <button onclick="submitAnswer(${i})"
+          class="option-btn w-full text-left p-4 rounded-2xl border border-orange-200 bg-white flex items-center gap-3.5 cursor-pointer">
+          <span class="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+          <span class="text-sm sm:text-base font-medium text-stone-800">${opt}</span>
+        </button>
+      `).join('');
+
+      let left = TIMER_SECONDS;
+      document.getElementById('timerText').textContent = left;
+      timerInterval = setInterval(() => {
+        left--;
+        document.getElementById('timerText').textContent = Math.max(0, left);
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          submitAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    function submitAnswer(choice) {
+      if (currentSession.answered) return;
+      currentSession.answered = true;
+      clearInterval(timerInterval);
+
+      const q = currentSession.questions[currentSession.index];
+      const buttons = document.querySelectorAll('#optionsList button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.ans) btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3.5';
+        else if (idx === choice) btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 flex items-center gap-3.5';
+      });
+
+      const isCorrect = choice === q.ans;
+      if (isCorrect) {
+        currentSession.score++;
+        document.getElementById('quizScore').textContent = currentSession.score;
+        playTone('ok');
+      } else {
+        playTone('bad');
+      }
+
+      const box = document.getElementById('feedbackBox');
+      const icon = document.getElementById('feedbackIcon');
+      const heading = document.getElementById('feedbackHeading');
+      box.className = `rounded-2xl p-4 border space-y-3 pop-in ${
+        isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
+      }`;
+      icon.className = `w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 text-white ${
+        isCorrect ? 'bg-emerald-500' : 'bg-rose-500'
+      }`;
+      icon.innerHTML = `<i class="fa-solid ${isCorrect ? 'fa-check' : 'fa-info'}"></i>`;
+      heading.textContent = isCorrect ? 'Awesome job!' : (choice === -1 ? "Time's up! Here's why:" : 'Good try! Did you know?');
+      document.getElementById('feedbackText').textContent = q.exp;
+
+      const isLast = currentSession.index === currentSession.questions.length - 1;
+      document.querySelector('#nextBtn span').textContent = isLast ? 'See Results' : 'Next Question';
+
+      state.activeSession = currentSession;
+      saveState();
+    }
+
+    function nextQuestion() {
+      currentSession.index++;
+      if (currentSession.index < currentSession.questions.length) {
+        state.activeSession = currentSession;
+        saveState();
+        renderQuestion();
+      } else {
+        finishQuest();
+      }
+    }
+
+    function finishQuest() {
+      const s = currentSession;
+      const lvl = LEVELS.find(l => l.key === s.levelKey);
+      const earned = s.score * lvl.pointsPerQ;
+
+      state.points += earned;
+      const u = state.unlocks[s.subjectId];
+      u.best[s.levelKey] = Math.max(u.best[s.levelKey] || 0, s.score);
+
+      let unlockMsg = 'Keep practicing!';
+      if (s.levelKey === 'easy' && s.score >= 5) {
+        u.medium = true;
+        unlockMsg = 'Medium Unlocked!';
+        awardBadge('med_unlock');
+      } else if (s.levelKey === 'medium' && s.score >= 4) {
+        u.hard = true;
+        unlockMsg = 'Hard Unlocked!';
+        awardBadge('hard_unlock');
+      } else if (s.levelKey === 'hard' && s.score >= 10) {
+        unlockMsg = 'Quest Mastered!';
+      }
+
+      awardBadge('first_win');
+      const subjectBadgeMap = { science: 'sci_pro', maths: 'math_pro', english: 'eng_pro', history_geo: 'geo_pro', logic: 'logic_pro' };
+      if (s.score >= Math.ceil(s.questions.length * 0.6)) awardBadge(subjectBadgeMap[s.subjectId]);
+
+      state.activeSession = null;
+      saveState();
+      playTone('win');
+
+      document.getElementById('summaryTitle').textContent = 'Quest Complete!';
+      document.getElementById('summarySubtitle').textContent = `You finished ${s.questions.length} ${lvl.label} questions.`;
+      document.getElementById('summaryScore').textContent = `${s.score}/${s.questions.length}`;
+      document.getElementById('summaryPoints').textContent = `+${earned}`;
+      document.getElementById('summaryUnlock').textContent = unlockMsg;
+
+      showView('summaryView');
+    }
+
+    function replayCurrentLevel() {
+      if (!currentSession) return goHome();
+      startQuest(currentSession.subjectId, currentSession.levelKey);
+    }
+
+    function awardBadge(id) {
+      if (!state.badges.includes(id)) state.badges.push(id);
+    }
+
+    function selectAvatar(emoji) {
+      state.avatar = emoji;
+      saveState();
+      renderDashboard();
+      renderAvatarGrids();
+      closeAvatarModal();
+    }
+
+    function resetAvatarToDefault() {
+      state.avatar = null;
+      saveState();
+      renderDashboard();
+      renderAvatarGrids();
+      closeAvatarModal();
+    }
+
+    function renderAvatarGrids() {
+      const modalGrid = document.getElementById('avatarPickerGrid');
+      if (modalGrid) {
+        modalGrid.innerHTML = AVATARS.map(a => `
+          <button onclick="selectAvatar('${a}')"
+            class="p-3 rounded-2xl border-2 text-2xl cursor-pointer transition active:scale-95 ${
+              state.avatar === a ? 'border-orange-400 bg-orange-50' : 'border-stone-200 bg-white'
+            }">${a}</button>
+        `).join('');
+      }
+      const settingsGrid = document.getElementById('settingsAvatarGrid');
+      if (settingsGrid) {
+        settingsGrid.innerHTML = AVATARS.map(a => `
+          <button onclick="selectAvatar('${a}')"
+            class="p-2 rounded-xl border-2 text-lg cursor-pointer ${
+              state.avatar === a ? 'border-orange-400 bg-orange-50' : 'border-stone-200 bg-white'
+            }">${a}</button>
+        `).join('');
+      }
+    }
+
+    function openAvatarModal() {
+      renderAvatarGrids();
+      const modal = document.getElementById('avatarModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAvatarModal() {
+      const modal = document.getElementById('avatarModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSettingsModal() {
+      renderAvatarGrids();
+      document.getElementById('inputPinAttempt').value = '';
+      document.getElementById('pinErrorText').textContent = '';
+      document.getElementById('pinGateSection').classList.remove('hidden');
+      document.getElementById('settingsContent').classList.add('hidden');
+      document.getElementById('inputPrizeName').value = state.prizeName;
+      document.getElementById('inputPrizeGoal').value = state.prizeGoal;
+      document.getElementById('modalCurrentPoints').textContent = state.points;
+      document.getElementById('inputRedeemAmount').value = state.prizeGoal;
+      document.getElementById('inputNewPin').value = '';
+      document.getElementById('settingsFeedback').textContent = '';
+      document.getElementById('settingsModal').classList.remove('hidden');
+      document.getElementById('settingsModal').classList.add('flex');
+    }
+
+    function unlockParentSettings() {
+      const attempt = document.getElementById('inputPinAttempt').value.trim();
+      if (attempt === (state.parentPin || '1234')) {
+        document.getElementById('pinGateSection').classList.add('hidden');
+        document.getElementById('settingsContent').classList.remove('hidden');
+        document.getElementById('pinErrorText').textContent = '';
+      } else {
+        document.getElementById('pinErrorText').textContent = 'Incorrect PIN. Please try again.';
+        document.getElementById('inputPinAttempt').value = '';
+      }
+    }
+
+    function redeemPoints() {
+      const amount = parseInt(document.getElementById('inputRedeemAmount').value, 10);
+      if (!amount || amount <= 0) {
+        document.getElementById('settingsFeedback').textContent = 'Enter a valid number of points to deduct.';
+        return;
+      }
+      state.points = Math.max(0, state.points - amount);
+      saveState();
+      renderDashboard();
+      document.getElementById('modalCurrentPoints').textContent = state.points;
+      document.getElementById('settingsFeedback').textContent = `Deducted ${amount} pts! Remaining: ${state.points} pts.`;
+    }
+
+    function changeParentPin() {
+      const newPin = document.getElementById('inputNewPin').value.trim();
+      if (!/^\d{4}$/.test(newPin)) {
+        document.getElementById('settingsFeedback').textContent = 'PIN must be exactly 4 digits.';
+        return;
+      }
+      state.parentPin = newPin;
+      saveState();
+      document.getElementById('inputNewPin').value = '';
+      document.getElementById('settingsFeedback').textContent = 'Parent PIN updated!';
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+      document.getElementById('settingsModal').classList.remove('flex');
+    }
+
+    function savePrizeSettings() {
+      const name = document.getElementById('inputPrizeName').value.trim();
+      const goal = parseInt(document.getElementById('inputPrizeGoal').value, 10);
+      if (name) state.prizeName = name;
+      if (goal && goal >= 50) state.prizeGoal = goal;
+      saveState();
+      renderDashboard();
+      document.getElementById('settingsFeedback').textContent = 'Prize settings saved!';
+    }
+
+    function exportSaveCode() {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const box = document.getElementById('saveCodeBox');
+      box.value = code;
+      box.select();
+      document.execCommand('copy');
+      document.getElementById('settingsFeedback').textContent = 'Save code copied!';
+    }
+
+    function importSaveCode() {
+      try {
+        const raw = document.getElementById('saveCodeBox').value.trim();
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        state = { ...defaultState(), ...parsed };
+        saveState();
+        renderDashboard();
+        document.getElementById('settingsFeedback').textContent = 'Progress restored!';
+      } catch {
+        document.getElementById('settingsFeedback').textContent = 'Invalid save code.';
+      }
+    }
+
+    function resetAllProgress() {
+      state = defaultState();
+      saveState();
+      renderDashboard();
+      closeSettingsModal();
+    }
+
+    renderDashboard();
+  </script>
+</body>
+</html>
