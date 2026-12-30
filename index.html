@@ -110,17 +110,19 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-orange-100">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <button onclick="goHome()" class="flex items-center gap-3 text-left group bg-transparent border-0 cursor-pointer p-0">
-        <div class="w-11 h-11 rounded-2xl pastel-grad flex items-center justify-center shadow-sm">
+      <div class="flex items-center gap-3">
+        <button onclick="openAvatarModal()" title="Change Avatar"
+          id="headerAvatar"
+          class="w-11 h-11 rounded-2xl pastel-grad flex items-center justify-center shadow-sm border-0 cursor-pointer text-xl transition active:scale-95">
           <i class="fa-solid fa-sparkles text-lg"></i>
-        </div>
-        <div>
+        </button>
+        <button onclick="goHome()" class="text-left group bg-transparent border-0 cursor-pointer p-0">
           <h1 class="font-display text-lg sm:text-xl font-bold text-stone-800 leading-tight m-0">
             Alayna's Brainy Quest
           </h1>
           <p class="text-xs text-stone-500 m-0">Year 3 &amp; 4 International Hub</p>
-        </div>
-      </button>
+        </button>
+      </div>
 
       <div class="flex items-center gap-2">
         <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold">
@@ -347,6 +349,13 @@
 
       <!-- Unlocked Settings Content -->
       <div id="settingsContent" class="hidden space-y-4">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold text-stone-600 m-0">Choose Avatar</p>
+          <div id="settingsAvatarGrid" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <hr class="border-orange-100" />
+
         <div class="space-y-3">
           <div>
             <label class="block text-xs font-semibold text-stone-600 mb-1">Prize Name</label>
@@ -361,66 +370,26 @@
           </button>
         </div>
 
-        <hr class="border-orange-100" />
-
-        <!-- Redeem / Deduct Points -->
-        <div class="space-y-2.5 bg-orange-50/70 p-3.5 rounded-2xl border border-orange-100">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-stone-700 m-0">
-              <i class="fa-solid fa-ticket text-orange-500 mr-1"></i> Redeem / Deduct Points
-            </p>
-            <span class="text-xs font-bold text-orange-600">Current: <span id="modalCurrentPoints">0</span> pts</span>
-          </div>
-          <div class="flex gap-2">
-            <input id="inputRedeemAmount" type="number" min="1" step="10" placeholder="e.g. 500"
-              class="flex-1 px-3 py-2 rounded-xl border border-orange-200 text-sm bg-white" />
-            <button onclick="redeemPoints()" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-semibold border-0 cursor-pointer">
-              Deduct
-            </button>
-          </div>
-          <p class="text-[11px] text-stone-500 m-0">Keeps all unlocked levels and badges safe!</p>
-        </div>
-
-        <hr class="border-orange-100" />
-
-        <!-- Change Parent PIN -->
-        <div class="space-y-2">
-          <p class="text-xs font-semibold text-stone-600 m-0">Change Parent PIN</p>
-          <div class="flex gap-2">
-            <input id="inputNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN"
-              class="flex-1 px-3 py-2 rounded-xl border border-orange-200 text-sm font-mono" />
-            <button onclick="changeParentPin()" class="px-4 py-2 rounded-xl bg-stone-800 text-white text-xs font-semibold border-0 cursor-pointer">
-              Update PIN
-            </button>
-          </div>
-        </div>
-
-        <hr class="border-orange-100" />
-
-        <div class="space-y-2">
-          <p class="text-xs font-semibold text-stone-600 m-0">Backup / Transfer Save Code</p>
-          <div class="flex gap-2">
-            <button onclick="exportSaveCode()" class="flex-1 py-2 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold cursor-pointer">
-              Copy Save Code
-            </button>
-            <button onclick="importSaveCode()" class="flex-1 py-2 rounded-xl bg-pink-50 border border-pink-200 text-pink-700 text-xs font-semibold cursor-pointer">
-              Load Code
-            </button>
-          </div>
-          <textarea id="saveCodeBox" rows="2" placeholder="Paste save code here to restore..." class="w-full p-2.5 rounded-xl border border-stone-200 text-xs font-mono"></textarea>
-          <p id="settingsFeedback" class="text-xs text-emerald-600 min-h-[16px] m-0"></p>
-        </div>
-
-        <button onclick="resetAllProgress()" class="w-full py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 border-0 cursor-pointer">
-          Reset All Progress
+  <!-- Avatar Picker Modal -->
+  <div id="avatarModal" class="fixed inset-0 z-50 bg-stone-900/40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-sm w-full rounded-3xl p-6 space-y-4 pop-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-stone-800 m-0">Pick Your Avatar</h3>
+        <button onclick="closeAvatarModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 border-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
+      <div id="avatarPickerGrid" class="grid grid-cols-4 gap-2.5"></div>
+      <button onclick="resetAvatarToDefault()" class="w-full py-2.5 rounded-xl bg-stone-100 text-stone-600 text-xs font-semibold border-0 cursor-pointer">
+        Use Default Sparkles
+      </button>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'alaynas_brainy_quest_v1';
     const TIMER_SECONDS = 45;
+    const AVATARS = ['🦁', '🐼', '🦄', '🚀', '🐸', '🌟', '🦊', '🐱', '🦖', '🐧', '🦋', '🐻'];
 
     const SUBJECTS = [
       { id: 'science', name: 'Science', icon: 'fa-flask', color: 'text-rose-500 bg-rose-50', desc: 'Ecosystems, matter, forces & human body' },
@@ -514,6 +483,7 @@
       });
       return {
         points: 0,
+        avatar: null,
         prizeName: 'Ice Cream & Movie Night',
         prizeGoal: 500,
         parentPin: '1234',
@@ -602,6 +572,12 @@
     }
 
     function renderDashboard() {
+      const headerAvatar = document.getElementById('headerAvatar');
+      if (headerAvatar) {
+        headerAvatar.innerHTML = state.avatar
+          ? state.avatar
+          : '<i class="fa-solid fa-sparkles text-lg"></i>';
+      }
       document.getElementById('headerPoints').textContent = state.points;
       document.getElementById('totalPointsDisplay').textContent = state.points;
       document.getElementById('prizeGoalDisplay').textContent = state.prizeGoal;
@@ -884,7 +860,58 @@
       if (!state.badges.includes(id)) state.badges.push(id);
     }
 
+    function selectAvatar(emoji) {
+      state.avatar = emoji;
+      saveState();
+      renderDashboard();
+      renderAvatarGrids();
+      closeAvatarModal();
+    }
+
+    function resetAvatarToDefault() {
+      state.avatar = null;
+      saveState();
+      renderDashboard();
+      renderAvatarGrids();
+      closeAvatarModal();
+    }
+
+    function renderAvatarGrids() {
+      const modalGrid = document.getElementById('avatarPickerGrid');
+      if (modalGrid) {
+        modalGrid.innerHTML = AVATARS.map(a => `
+          <button onclick="selectAvatar('${a}')"
+            class="p-3 rounded-2xl border-2 text-2xl cursor-pointer transition active:scale-95 ${
+              state.avatar === a ? 'border-orange-400 bg-orange-50' : 'border-stone-200 bg-white'
+            }">${a}</button>
+        `).join('');
+      }
+      const settingsGrid = document.getElementById('settingsAvatarGrid');
+      if (settingsGrid) {
+        settingsGrid.innerHTML = AVATARS.map(a => `
+          <button onclick="selectAvatar('${a}')"
+            class="p-2 rounded-xl border-2 text-lg cursor-pointer ${
+              state.avatar === a ? 'border-orange-400 bg-orange-50' : 'border-stone-200 bg-white'
+            }">${a}</button>
+        `).join('');
+      }
+    }
+
+    function openAvatarModal() {
+      renderAvatarGrids();
+      const modal = document.getElementById('avatarModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAvatarModal() {
+      const modal = document.getElementById('avatarModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function openSettingsModal() {
+      renderAvatarGrids();
       document.getElementById('inputPinAttempt').value = '';
       document.getElementById('pinErrorText').textContent = '';
       document.getElementById('pinGateSection').classList.remove('hidden');
