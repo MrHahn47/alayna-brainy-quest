@@ -3,917 +3,1064 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Alayna's Quest" />
-  <meta name="theme-color" id="metaThemeColor" content="#f9c6d9" />
   <title>Alayna's Brainy Quest</title>
-  <!-- Cute Studying-Cat Mascot Icon for iOS Home Screen & Browser Tab -->
-  <link rel="apple-touch-icon" id="appleTouchIcon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20180%20180%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f7d6e8%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23e3d5ff%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23d4f1f4%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20rx%3D%2740%27%20fill%3D%27url(%23g)%27%2F%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2746%27%20r%3D%275%27%20fill%3D%27%23ffe066%27%2F%3E%3Ccircle%20cx%3D%27144%27%20cy%3D%2740%27%20r%3D%276%27%20fill%3D%27%23ffe066%27%2F%3E%3Crect%20x%3D%2718%27%20y%3D%27132%27%20width%3D%27144%27%20height%3D%2732%27%20rx%3D%2710%27%20fill%3D%27%23e6c3a5%27%2F%3E%3Cpath%20d%3D%27M48%20128%20Q72%20118%2090%20128%20Q108%20118%20132%20128%20L128%20148%20Q108%20140%2090%20148%20Q72%20140%2052%20148%20Z%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%238ecae6%27%20stroke-width%3D%274%27%2F%3E%3Cline%20x1%3D%2790%27%20y1%3D%27128%27%20x2%3D%2790%27%20y2%3D%27148%27%20stroke%3D%27%238ecae6%27%20stroke-width%3D%273%27%2F%3E%3Cpolygon%20points%3D%2756%2C64%2062%2C36%2082%2C56%27%20fill%3D%27%23f4b183%27%2F%3E%3Cpolygon%20points%3D%27124%2C64%20118%2C36%2098%2C56%27%20fill%3D%27%23f4b183%27%2F%3E%3Cpolygon%20points%3D%2762%2C60%2065%2C44%2076%2C55%27%20fill%3D%27%23ffccd5%27%2F%3E%3Cpolygon%20points%3D%27118%2C60%20115%2C44%20104%2C55%27%20fill%3D%27%23ffccd5%27%2F%3E%3Cellipse%20cx%3D%2790%27%20cy%3D%2786%27%20rx%3D%2742%27%20ry%3D%2736%27%20fill%3D%27%23fff8f0%27%20stroke%3D%27%23f4b183%27%20stroke-width%3D%275%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2786%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%274%27%2F%3E%3Ccircle%20cx%3D%27108%27%20cy%3D%2786%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%274%27%2F%3E%3Cline%20x1%3D%2784%27%20y1%3D%2786%27%20x2%3D%2796%27%20y2%3D%2786%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%274%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2786%27%20r%3D%274.5%27%20fill%3D%27%234a3728%27%2F%3E%3Ccircle%20cx%3D%27108%27%20cy%3D%2786%27%20r%3D%274.5%27%20fill%3D%27%234a3728%27%2F%3E%3Cpolygon%20points%3D%2786%2C98%2094%2C98%2090%2C103%27%20fill%3D%27%23ff8fab%27%2F%3E%3Cpath%20d%3D%27M84%20106%20Q90%20111%2096%20106%27%20fill%3D%27none%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpolygon%20points%3D%2790%2C26%20120%2C38%2090%2C50%2060%2C38%27%20fill%3D%27%234a4063%27%2F%3E%3Cline%20x1%3D%27118%27%20y1%3D%2739%27%20x2%3D%27118%27%20y2%3D%2755%27%20stroke%3D%27%23ffd166%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27118%27%20cy%3D%2756%27%20r%3D%273.5%27%20fill%3D%27%23ffd166%27%2F%3E%3C%2Fsvg%3E" />
-  <link rel="icon" id="faviconLink" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20180%20180%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f7d6e8%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23e3d5ff%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23d4f1f4%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20rx%3D%2740%27%20fill%3D%27url(%23g)%27%2F%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2746%27%20r%3D%275%27%20fill%3D%27%23ffe066%27%2F%3E%3Ccircle%20cx%3D%27144%27%20cy%3D%2740%27%20r%3D%276%27%20fill%3D%27%23ffe066%27%2F%3E%3Crect%20x%3D%2718%27%20y%3D%27132%27%20width%3D%27144%27%20height%3D%2732%27%20rx%3D%2710%27%20fill%3D%27%23e6c3a5%27%2F%3E%3Cpath%20d%3D%27M48%20128%20Q72%20118%2090%20128%20Q108%20118%20132%20128%20L128%20148%20Q108%20140%2090%20148%20Q72%20140%2052%20148%20Z%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%238ecae6%27%20stroke-width%3D%274%27%2F%3E%3Cline%20x1%3D%2790%27%20y1%3D%27128%27%20x2%3D%2790%27%20y2%3D%27148%27%20stroke%3D%27%238ecae6%27%20stroke-width%3D%273%27%2F%3E%3Cpolygon%20points%3D%2756%2C64%2062%2C36%2082%2C56%27%20fill%3D%27%23f4b183%27%2F%3E%3Cpolygon%20points%3D%27124%2C64%20118%2C36%2098%2C56%27%20fill%3D%27%23f4b183%27%2F%3E%3Cpolygon%20points%3D%2762%2C60%2065%2C44%2076%2C55%27%20fill%3D%27%23ffccd5%27%2F%3E%3Cpolygon%20points%3D%27118%2C60%20115%2C44%20104%2C55%27%20fill%3D%27%23ffccd5%27%2F%3E%3Cellipse%20cx%3D%2790%27%20cy%3D%2786%27%20rx%3D%2742%27%20ry%3D%2736%27%20fill%3D%27%23fff8f0%27%20stroke%3D%27%23f4b183%27%20stroke-width%3D%275%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2786%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%274%27%2F%3E%3Ccircle%20cx%3D%27108%27%20cy%3D%2786%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%274%27%2F%3E%3Cline%20x1%3D%2784%27%20y1%3D%2786%27%20x2%3D%2796%27%20y2%3D%2786%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%274%27%2F%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2786%27%20r%3D%274.5%27%20fill%3D%27%234a3728%27%2F%3E%3Ccircle%20cx%3D%27108%27%20cy%3D%2786%27%20r%3D%274.5%27%20fill%3D%27%234a3728%27%2F%3E%3Cpolygon%20points%3D%2786%2C98%2094%2C98%2090%2C103%27%20fill%3D%27%23ff8fab%27%2F%3E%3Cpath%20d%3D%27M84%20106%20Q90%20111%2096%20106%27%20fill%3D%27none%27%20stroke%3D%27%236d4c41%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpolygon%20points%3D%2790%2C26%20120%2C38%2090%2C50%2060%2C38%27%20fill%3D%27%234a4063%27%2F%3E%3Cline%20x1%3D%27118%27%20y1%3D%2739%27%20x2%3D%27118%27%20y2%3D%2755%27%20stroke%3D%27%23ffd166%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%27118%27%20cy%3D%2756%27%20r%3D%273.5%27%20fill%3D%27%23ffd166%27%2F%3E%3C%2Fsvg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #ffe3ee 0%, #efe3ff 55%, #fff0f6 100%);
-      --card-bg: rgba(255, 255, 255, 0.88);
-      --card-border: rgba(255, 255, 255, 0.92);
-      --primary: #c85a9a;
-      --primary-hover: #ad4683;
-      --primary-soft: #fcebf5;
-      --text-dark: #2c2233;
-      --text-muted: #6e5f78;
+      --bg-cream: #fffaf5;
+      --peach-soft: #ffedd5;
+      --pink-soft: #fce7f3;
+      --coral-accent: #f97316;
+      --rose-accent: #ec4899;
     }
-
-    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      color: var(--text-dark);
-      min-height: 100vh;
       margin: 0;
-      transition: background 0.4s ease;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(254, 215, 170, 0.65) 0%, transparent 45%),
+        linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
+      color: #292524;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-
-    h1, h2, h3, .font-display {
-      font-family: 'Fredoka', system-ui, sans-serif;
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
     }
-
-    .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--card-border);
-      box-shadow: 0 10px 28px -12px rgba(44, 34, 51, 0.14);
+    .soft-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 146, 60, 0.22);
+      box-shadow: 0 10px 30px -12px rgba(249, 115, 22, 0.16);
     }
-
-    .btn-primary {
-      background: var(--primary);
+    .pastel-grad {
+      background: linear-gradient(135deg, #fb7185 0%, #fb923c 100%);
       color: #ffffff;
-      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 6px 16px -6px var(--primary);
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:active { transform: scale(0.96); }
-
-    .btn-soft {
-      background: var(--primary-soft);
-      color: var(--primary);
-      transition: transform 0.12s ease;
+    .pastel-grad-soft {
+      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 100%);
     }
-    .btn-soft:active { transform: scale(0.96); }
-
-    .tab-btn { transition: all 0.2s ease; white-space: nowrap; }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 12px -4px var(--primary);
+    .option-btn {
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
+    .option-btn:active {
+      transform: scale(0.985);
     }
-
     @keyframes popIn {
-      0% { transform: scale(0.94); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-pop { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .pop-in {
+      animation: popIn 0.25s ease-out forwards;
+    }
 
-    .modal-backdrop {
-      background: rgba(24, 16, 32, 0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+    /* Offline-safe fallback styles if Tailwind CDN is blocked or slow */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-md { max-width: 28rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-2 { gap: 0.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
     }
   </style>
 </head>
-<body class="pb-16">
-  <canvas id="confettiCanvas"></canvas>
+<body class="min-h-screen flex flex-col">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[10000] hidden px-5 py-3 rounded-2xl glass-card text-sm font-semibold shadow-xl flex items-center gap-2 max-w-[92vw]">
-    <span id="toastIcon">🐾</span>
-    <span id="toastMsg">Saved!</span>
-  </div>
-
-  <div class="max-w-4xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
-
-    <!-- Header -->
-    <header class="glass-card rounded-3xl p-3 sm:p-4 mb-4 flex items-center justify-between gap-3">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-orange-100">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div id="headerIconWrap" class="w-14 h-14 rounded-2xl overflow-hidden shadow-md border-2 border-white flex-shrink-0"></div>
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold leading-tight">Alayna's Brainy Quest</h1>
-          <p class="text-xs sm:text-sm font-medium" style="color: var(--text-muted);">Studying Cat Edition • Earn Stars Every Day</p>
+        <button onclick="openAvatarModal()" title="Change Avatar"
+          id="headerAvatar"
+          class="w-11 h-11 rounded-2xl pastel-grad flex items-center justify-center shadow-sm border-0 cursor-pointer text-xl transition active:scale-95">
+          <i class="fa-solid fa-sparkles text-lg"></i>
+        </button>
+        <button onclick="goHome()" class="text-left group bg-transparent border-0 cursor-pointer p-0">
+          <h1 class="font-display text-lg sm:text-xl font-bold text-stone-800 leading-tight m-0">
+            Alayna's Brainy Quest
+          </h1>
+          <p class="text-xs text-stone-500 m-0">Year 3 &amp; 4 International Hub</p>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold">
+          <i class="fa-solid fa-star text-amber-500"></i>
+          <span id="headerPoints">0</span> pts
+        </div>
+        <button onclick="toggleSound()" id="soundBtn" title="Toggle Sound"
+          class="p-2.5 rounded-xl bg-white border border-orange-200 text-stone-600 cursor-pointer">
+          <i id="soundIcon" class="fa-solid fa-volume-high text-rose-500"></i>
+        </button>
+        <button onclick="openSettingsModal()" title="Parent Settings &amp; Save/Load"
+          class="p-2.5 rounded-xl bg-white border border-orange-200 text-stone-600 cursor-pointer">
+          <i class="fa-solid fa-sliders text-orange-500"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="space-y-6 pop-in">
+
+      <!-- Prize & Garden Summary Card -->
+      <div class="soft-card rounded-3xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">
+                <i class="fa-solid fa-gift"></i> Prize Goal
+              </span>
+              <h2 id="prizeTitleDisplay" class="font-display text-xl sm:text-2xl font-bold text-stone-800 mt-1.5 mb-0">
+                Ice Cream &amp; Movie Night
+              </h2>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-2xl font-bold text-orange-600">
+                <span id="totalPointsDisplay">0</span> <span class="text-sm font-normal text-stone-500">/ <span id="prizeGoalDisplay">500</span> pts</span>
+              </div>
+              <p id="saveStatusText" class="text-xs text-emerald-600 font-medium m-0">
+                <i class="fa-solid fa-check-circle"></i> Auto-saved on iPad
+              </p>
+            </div>
+          </div>
+
+          <div class="w-full h-4 rounded-full bg-orange-100 overflow-hidden p-0.5">
+            <div id="prizeProgressBar" class="h-full rounded-full pastel-grad transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+            <span id="prizeRemainingText">500 points left to unlock your prize!</span>
+            <button onclick="openSettingsModal()" class="text-rose-600 font-semibold bg-transparent border-0 cursor-pointer p-0">
+              Edit prize goal
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Garden / Badges -->
+        <div class="rounded-2xl pastel-grad-soft p-4 border border-orange-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-semibold text-stone-800 text-sm">
+              <i class="fa-solid fa-seedling text-emerald-600 mr-1"></i> Badge Garden
+            </span>
+            <span id="badgeCountText" class="text-xs font-bold text-rose-600">0 / 8</span>
+          </div>
+          <div id="gardenBadges" class="grid grid-cols-4 gap-2 text-center"></div>
         </div>
       </div>
 
-      <button onclick="openThemeModal()"
-        class="btn-soft px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border border-white/80 flex-shrink-0">
-        <span>🎨</span>
-        <span class="hidden sm:inline">Icon & Theme</span>
-        <span class="sm:hidden">Theme</span>
-      </button>
-    </header>
-
-    <!-- Alayna Profile & Stats -->
-    <section class="glass-card rounded-3xl p-4 sm:p-5 mb-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Resume In-Progress Session Banner -->
+      <div id="resumeBanner" class="hidden soft-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl border border-white">
-            🐱
+          <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+            <i class="fa-solid fa-clock-rotate-left"></i>
           </div>
           <div>
-            <div class="font-display font-bold text-lg leading-tight">Hi, Alayna!</div>
-            <div id="levelSubtitle" class="text-xs font-semibold" style="color: var(--text-muted);">Super Scholar • Keep going!</div>
+            <p class="font-semibold text-stone-800 text-sm m-0">Saved Quest Ready to Resume</p>
+            <p id="resumeDetails" class="text-xs text-stone-500 m-0"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="discardSavedSession()" class="px-3 py-2 rounded-xl text-xs font-semibold text-stone-600 bg-stone-100 border-0 cursor-pointer">
+            Discard
+          </button>
+          <button onclick="resumeSession()" class="px-4 py-2 rounded-xl pastel-grad text-xs font-semibold border-0 cursor-pointer">
+            Resume Quest
+          </button>
+        </div>
+      </div>
+
+      <!-- Subject Tabs -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h3 class="font-display text-xl font-bold text-stone-800 m-0">Choose a Subject</h3>
+          <p class="text-xs sm:text-sm text-stone-500 m-0">Start on Easy (5 Qs). Score 5/5 for Medium (10 Qs) &amp; 4/5 for Hard (15 Qs).</p>
+        </div>
+        <div id="subjectTabs" class="flex flex-wrap gap-1.5 bg-white/80 p-1 rounded-2xl border border-orange-100"></div>
+      </div>
+
+      <!-- Subject Cards Grid -->
+      <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- QUIZ / QUEST VIEW -->
+    <section id="quizView" class="hidden space-y-5 pop-in">
+      <div class="soft-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="saveAndExitQuiz()" class="px-3 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold border-0 cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i> Save &amp; Exit
+          </button>
+          <div>
+            <p id="quizSubjectLabel" class="font-display font-bold text-stone-800 text-sm sm:text-base m-0"></p>
+            <p id="quizProgressLabel" class="text-xs text-stone-500 m-0"></p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-          <div class="flex items-center gap-2 bg-white/85 px-3.5 py-2 rounded-2xl border border-white shadow-sm">
-            <span class="text-xl">⭐</span>
-            <div>
-              <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400 leading-none">Stars</div>
-              <div id="statStars" class="text-lg font-display font-bold leading-tight">0</div>
-            </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">
+            Score: <span id="quizScore">0</span>
           </div>
-          <div class="flex items-center gap-2 bg-white/85 px-3.5 py-2 rounded-2xl border border-white shadow-sm">
-            <span class="text-xl">🔥</span>
-            <div>
-              <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400 leading-none">Streak</div>
-              <div id="statStreak" class="text-lg font-display font-bold leading-tight">1 day</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 bg-white/85 px-3.5 py-2 rounded-2xl border border-white shadow-sm">
-            <span class="text-xl">🏅</span>
-            <div>
-              <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400 leading-none">Level</div>
-              <div id="statLevel" class="text-lg font-display font-bold leading-tight">Lv 1</div>
-            </div>
+          <div id="timerPill" class="px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-mono text-sm font-bold flex items-center gap-1.5">
+            <i class="fa-regular fa-clock"></i> <span id="timerText">45</span>s
           </div>
         </div>
       </div>
 
-      <!-- Daily Progress Bar -->
-      <div class="mt-4 pt-3 border-t border-slate-200/60">
-        <div class="flex items-center justify-between text-xs font-semibold mb-1.5" style="color: var(--text-muted);">
-          <span>Today's Quests Progress</span>
-          <span id="progressCount">0 / 0 completed</span>
+      <div class="w-full h-2.5 rounded-full bg-orange-100 overflow-hidden">
+        <div id="quizBar" class="h-full pastel-grad transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="soft-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="questionTopicTag" class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-100 text-orange-700"></span>
+          <span class="text-xs text-stone-400">Freshly shuffled set</span>
         </div>
-        <div class="w-full h-3 bg-white/90 rounded-full overflow-hidden border border-white">
-          <div id="progressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--primary);"></div>
+
+        <h2 id="questionPrompt" class="font-display text-lg sm:text-2xl font-semibold text-stone-800 leading-snug m-0"></h2>
+
+        <div id="passageBox" class="hidden rounded-2xl bg-orange-50/80 border border-orange-200 p-4 text-sm sm:text-base text-stone-700 leading-relaxed italic"></div>
+
+        <div id="optionsList" class="grid grid-cols-1 gap-3"></div>
+
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 border space-y-3">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"></div>
+            <div>
+              <p id="feedbackHeading" class="font-display font-bold text-sm sm:text-base m-0"></p>
+              <p id="feedbackText" class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed m-0"></p>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl pastel-grad font-semibold text-sm border-0 cursor-pointer flex items-center gap-2">
+              <span>Next Question</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Tabs -->
-    <nav class="glass-card rounded-2xl p-1.5 mb-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-      <button onclick="switchTab('quests')" id="tab-quests" class="tab-btn active flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center justify-center gap-1.5">
-        <span>✅</span> Quests
-      </button>
-      <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center justify-center gap-1.5">
-        <span>🧠</span> Quick Quiz
-      </button>
-      <button onclick="switchTab('rewards')" id="tab-rewards" class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center justify-center gap-1.5">
-        <span>🎁</span> Rewards
-      </button>
-      <button onclick="requestParentTab()" id="tab-parent" class="tab-btn flex-1 min-w-[105px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center justify-center gap-1.5">
-        <span>🔒</span> Parent
-      </button>
-    </nav>
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="hidden max-w-xl mx-auto pop-in">
+      <div class="soft-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <div class="w-20 h-20 mx-auto rounded-3xl pastel-grad flex items-center justify-center text-3xl shadow-md">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div>
+          <h2 id="summaryTitle" class="font-display text-2xl sm:text-3xl font-bold text-stone-800 m-0"></h2>
+          <p id="summarySubtitle" class="text-sm text-stone-500 mt-1 m-0"></p>
+        </div>
 
-    <!-- TAB: DAILY QUESTS -->
-    <main id="view-quests" class="animate-pop">
-      <div class="flex items-center justify-between mb-3 px-1">
-        <h2 class="text-lg sm:text-xl font-bold">Daily Quests</h2>
-        <button onclick="resetTodayQuests()" class="text-xs font-semibold underline underline-offset-2" style="color: var(--text-muted);">
-          Reset today
-        </button>
-      </div>
-      <div id="questsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-    </main>
-
-    <!-- TAB: QUICK QUIZ -->
-    <main id="view-quiz" class="hidden animate-pop">
-      <div class="glass-card rounded-3xl p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="grid grid-cols-3 gap-3 bg-orange-50 rounded-2xl p-4 border border-orange-100">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold">Quick Brainy Quiz</h2>
-            <p class="text-xs sm:text-sm" style="color: var(--text-muted);">Earn <b>+5 stars</b> for every right answer!</p>
+            <p class="text-xs text-stone-500 m-0">Score</p>
+            <p id="summaryScore" class="font-display text-xl font-bold text-stone-800 m-0"></p>
           </div>
-          <div class="flex items-center gap-1 bg-white/80 p-1 rounded-2xl border border-white">
-            <button onclick="setQuizSubject('all')" id="subj-all" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">All</button>
-            <button onclick="setQuizSubject('Math')" id="subj-Math" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">Math</button>
-            <button onclick="setQuizSubject('Science')" id="subj-Science" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">Science</button>
-            <button onclick="setQuizSubject('English')" id="subj-English" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">English</button>
+          <div>
+            <p class="text-xs text-stone-500 m-0">Points Earned</p>
+            <p id="summaryPoints" class="font-display text-xl font-bold text-orange-600 m-0"></p>
+          </div>
+          <div>
+            <p class="text-xs text-stone-500 m-0">Unlock Status</p>
+            <p id="summaryUnlock" class="font-display text-sm font-bold text-emerald-600 mt-1 m-0"></p>
           </div>
         </div>
 
-        <div class="bg-white/90 rounded-2xl p-5 border border-white shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span id="quizBadge" class="px-3 py-1 rounded-full text-xs font-bold btn-soft">Math</span>
-            <span class="text-xs font-semibold text-slate-400">Reward: +5 ⭐</span>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button onclick="goHome()" class="px-5 py-3 rounded-2xl bg-stone-100 text-stone-700 font-semibold text-sm border-0 cursor-pointer">
+            Back to Dashboard
+          </button>
+          <button onclick="replayCurrentLevel()" class="px-5 py-3 rounded-2xl pastel-grad font-semibold text-sm border-0 cursor-pointer">
+            Play New Set
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Parent Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 bg-stone-900/40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-md w-full rounded-3xl p-6 space-y-4 pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-stone-800 m-0">
+          <i class="fa-solid fa-lock text-rose-500 mr-1.5"></i> Parent Settings &amp; Save
+        </h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 border-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="pinGateSection" class="space-y-3 py-2">
+        <p class="text-xs text-stone-500 m-0">Enter your 4-digit Parent PIN to edit prize settings, redeem points, or change backups.</p>
+        <input id="inputPinAttempt" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN"
+          onkeydown="if(event.key==='Enter') unlockParentSettings()"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-center text-lg tracking-widest font-mono" />
+        <button onclick="unlockParentSettings()" class="w-full py-2.5 rounded-xl pastel-grad font-semibold text-sm border-0 cursor-pointer">
+          Unlock Settings
+        </button>
+        <p id="pinErrorText" class="text-xs text-rose-600 text-center min-h-[16px] m-0"></p>
+      </div>
+
+      <!-- Unlocked Settings Content -->
+      <div id="settingsContent" class="hidden space-y-4">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold text-stone-600 m-0">Choose Avatar</p>
+          <div id="settingsAvatarGrid" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <hr class="border-orange-100" />
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Prize Name</label>
+            <input id="inputPrizeName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm" />
           </div>
-          <h3 id="quizQuestion" class="text-lg sm:text-2xl font-display font-bold mb-5 leading-snug">Loading...</h3>
-          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          <div id="quizFeedback" class="hidden mt-4 p-3.5 rounded-2xl text-sm font-semibold"></div>
-          <div class="mt-5 flex justify-end">
-            <button id="nextQuizBtn" onclick="nextQuestion()" class="btn-primary px-5 py-2.5 rounded-2xl text-sm font-bold hidden">
-              Next Question →
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Prize Point Goal</label>
+            <input id="inputPrizeGoal" type="number" min="50" step="25" class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm" />
+          </div>
+          <button onclick="savePrizeSettings()" class="w-full py-2.5 rounded-xl pastel-grad font-semibold text-sm border-0 cursor-pointer">
+            Save Prize Settings
+          </button>
+        </div>
+
+        <hr class="border-orange-100" />
+
+        <!-- Safe Point Redemption -->
+        <div class="space-y-2 bg-orange-50/70 p-3.5 rounded-2xl border border-orange-100">
+          <div class="flex items-center justify-between text-xs font-semibold text-stone-700">
+            <span><i class="fa-solid fa-gift text-rose-500 mr-1"></i> Redeem Prize / Deduct Points</span>
+            <span class="text-orange-600"><span id="modalCurrentPoints">0</span> pts</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="inputRedeemAmount" type="number" min="1" step="10" placeholder="Points"
+              class="flex-1 px-3 py-2 rounded-xl border border-orange-200 text-sm bg-white" />
+            <button onclick="redeemPoints()" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-semibold border-0 cursor-pointer">
+              Deduct
             </button>
           </div>
         </div>
-      </div>
-    </main>
 
-    <!-- TAB: REWARDS SHOP -->
-    <main id="view-rewards" class="hidden animate-pop">
-      <div class="flex items-center justify-between mb-3 px-1">
-        <h2 class="text-lg sm:text-xl font-bold">Rewards Shop</h2>
-        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/85 border border-white">
-          Balance: <b id="rewardBalance">0</b> ⭐
-        </span>
-      </div>
-      <div id="rewardsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-      <div class="glass-card rounded-3xl p-4 sm:p-5 mt-5">
-        <h3 class="text-base font-bold mb-2">Recent Rewards Redeemed</h3>
-        <div id="redeemHistory" class="space-y-2 text-sm text-slate-600"></div>
-      </div>
-    </main>
-
-    <!-- TAB: PARENT SETTINGS -->
-    <main id="view-parent" class="hidden animate-pop space-y-4">
-      <!-- Stars & Streak Controls -->
-      <div class="glass-card rounded-3xl p-5">
-        <h2 class="text-lg font-bold mb-3">⭐ Adjust Alayna's Stars & Streak</h2>
-        <div class="flex flex-wrap gap-2 items-center">
-          <button onclick="adjustStars(5)" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold">+5 Stars</button>
-          <button onclick="adjustStars(10)" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold">+10 Stars</button>
-          <button onclick="adjustStars(-5)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">-5 Stars</button>
-          <button onclick="adjustStreak(1)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">+1 Streak Day</button>
-          <button onclick="resetAllStars()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Reset Stars</button>
+        <!-- Change Parent PIN -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-stone-600">Change 4-Digit Parent PIN</label>
+          <div class="flex gap-2">
+            <input id="inputNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN"
+              class="flex-1 px-3 py-2 rounded-xl border border-orange-200 text-sm font-mono tracking-widest" />
+            <button onclick="changeParentPin()" class="px-4 py-2 rounded-xl bg-stone-800 text-white text-xs font-semibold border-0 cursor-pointer">
+              Update
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Manage Quests -->
-      <div class="glass-card rounded-3xl p-5">
-        <h2 class="text-lg font-bold mb-3">✅ Edit Daily Quests</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-3">
-          <input id="newQuestTitle" type="text" placeholder="Quest title" class="sm:col-span-2 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
-          <input id="newQuestStars" type="number" min="1" max="50" value="5" class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
-          <button onclick="addQuest()" class="btn-primary py-2.5 px-4 rounded-2xl text-xs font-bold">+ Add Quest</button>
+        <!-- Backup / Restore Save Code -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-stone-600">Backup / Restore Save Code</label>
+          <div class="flex gap-2">
+            <button onclick="exportSaveCode()" class="flex-1 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold border-0 cursor-pointer">
+              Copy Save Code
+            </button>
+            <button onclick="importSaveCode()" class="flex-1 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold border-0 cursor-pointer">
+              Load Save Code
+            </button>
+          </div>
+          <textarea id="saveCodeBox" rows="2" placeholder="Paste save code here..."
+            class="w-full p-2.5 rounded-xl border border-orange-200 text-xs font-mono"></textarea>
         </div>
-        <div id="parentQuestsList" class="space-y-2"></div>
+
+        <p id="settingsFeedback" class="text-xs text-emerald-600 font-medium text-center min-h-[16px] m-0"></p>
+
+        <button onclick="resetAllProgress()" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold border-0 cursor-pointer">
+          Reset All Progress
+        </button>
       </div>
-
-      <!-- Manage Rewards -->
-      <div class="glass-card rounded-3xl p-5">
-        <h2 class="text-lg font-bold mb-3">🎁 Edit Rewards Shop</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-3">
-          <input id="newRewardTitle" type="text" placeholder="Reward title" class="sm:col-span-2 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
-          <input id="newRewardCost" type="number" min="5" max="500" value="25" class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
-          <button onclick="addReward()" class="btn-primary py-2.5 px-4 rounded-2xl text-xs font-bold">+ Add Reward</button>
-        </div>
-        <div id="parentRewardsList" class="space-y-2"></div>
-      </div>
-
-      <!-- Change PIN -->
-      <div class="glass-card rounded-3xl p-5">
-        <h2 class="text-lg font-bold mb-1">🔐 Parent PIN</h2>
-        <p class="text-xs mb-3" style="color: var(--text-muted);">Update your 4-digit Parent Settings PIN anytime.</p>
-        <div class="flex flex-wrap gap-2">
-          <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN"
-            class="w-36 tracking-[0.35em] text-center font-bold px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
-          <button onclick="changeParentPin()" class="btn-primary px-5 py-2.5 rounded-2xl text-xs font-bold">Update PIN</button>
-          <button onclick="lockParentNow()" class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-700">Lock Now</button>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- MODAL: ICON & PASTEL THEME SELECTOR -->
-  <div id="themeModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-card bg-white/95 rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto animate-pop">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-bold">Icon & Pastel Themes</h2>
-        <button onclick="closeThemeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
-      </div>
-
-      <!-- Home Screen Icon Preview -->
-      <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/70 mb-5">
-        <div id="modalCatPreview" class="w-16 h-16 rounded-2xl overflow-hidden shadow-md flex-shrink-0 border-2 border-white"></div>
-        <div class="text-xs text-slate-600 leading-relaxed">
-          <div class="font-bold text-slate-800 text-sm mb-0.5">📲 Save to iPhone / iPad</div>
-          In Safari, tap <b>Share</b> → <b>Add to Home Screen</b> to put Alayna's studying-cat icon right on your home screen!
-        </div>
-      </div>
-
-      <!-- 6 Pastel Colour Themes -->
-      <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Pick a Pastel Theme</p>
-      <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5"></div>
-
-      <button onclick="closeThemeModal()" class="w-full btn-primary py-3 rounded-2xl text-sm font-bold">Done</button>
     </div>
   </div>
 
-  <!-- MODAL: PARENT PIN LOCK + FORGOT PIN RECOVERY -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-card bg-white/95 rounded-3xl p-6 max-w-xs w-full text-center animate-pop">
-      <!-- Enter PIN -->
-      <div id="pinEntryView">
-        <div class="text-3xl mb-1">🔒</div>
-        <h2 class="text-xl font-bold mb-1">Parent Lock</h2>
-        <p class="text-xs text-slate-500 mb-4">Enter 4-digit PIN (default: <b>1234</b>)</p>
-
-        <div class="flex justify-center gap-3 mb-4" id="pinDots">
-          <span class="w-4 h-4 rounded-full bg-slate-200"></span>
-          <span class="w-4 h-4 rounded-full bg-slate-200"></span>
-          <span class="w-4 h-4 rounded-full bg-slate-200"></span>
-          <span class="w-4 h-4 rounded-full bg-slate-200"></span>
-        </div>
-
-        <p id="pinError" class="text-xs font-bold text-rose-500 h-4 mb-2"></p>
-
-        <div class="grid grid-cols-3 gap-2.5 mb-4">
-          <button onclick="pressPinKey('1')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">1</button>
-          <button onclick="pressPinKey('2')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">2</button>
-          <button onclick="pressPinKey('3')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">3</button>
-          <button onclick="pressPinKey('4')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">4</button>
-          <button onclick="pressPinKey('5')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">5</button>
-          <button onclick="pressPinKey('6')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">6</button>
-          <button onclick="pressPinKey('7')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">7</button>
-          <button onclick="pressPinKey('8')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">8</button>
-          <button onclick="pressPinKey('9')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">9</button>
-          <button onclick="closePinModal()" class="py-3.5 rounded-2xl bg-slate-50 text-slate-500 font-bold text-xs">Cancel</button>
-          <button onclick="pressPinKey('0')" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-lg">0</button>
-          <button onclick="backspacePin()" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold text-base">⌫</button>
-        </div>
-
-        <button onclick="openForgotPinView()" class="text-xs font-semibold hover:underline underline-offset-2" style="color: var(--primary);">
-          Forgot PIN?
+  <!-- Avatar Picker Modal -->
+  <div id="avatarModal" class="fixed inset-0 z-50 bg-stone-900/40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-sm w-full rounded-3xl p-6 space-y-4 pop-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-stone-800 m-0">Pick Your Avatar</h3>
+        <button onclick="closeAvatarModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 border-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
-      <!-- Forgot PIN: Parent Math Check -->
-      <div id="pinForgotView" class="hidden">
-        <div class="text-3xl mb-1">🛡️</div>
-        <h2 class="text-lg font-bold mb-1">Parent Check</h2>
-        <p class="text-xs text-slate-500 mb-3">Solve this quick math check to reset your PIN:</p>
-        <div id="mathChallengeText" class="text-2xl font-display font-bold py-3 px-4 rounded-2xl btn-soft mb-3">14 × 12 = ?</div>
-        <input id="mathChallengeAnswer" type="number" inputmode="numeric" placeholder="Answer"
-          class="w-full text-center font-bold text-lg py-2.5 px-4 rounded-2xl bg-white border border-slate-200 mb-2 focus:outline-none focus:ring-2 focus:ring-pink-300" />
-        <p id="mathChallengeError" class="text-xs font-bold text-rose-500 h-4 mb-2"></p>
-        <div class="flex gap-2">
-          <button onclick="backToPinEntry()" class="flex-1 py-2.5 rounded-2xl bg-slate-100 text-slate-600 text-xs font-bold">Back</button>
-          <button onclick="verifyMathChallenge()" class="flex-1 btn-primary py-2.5 rounded-2xl text-xs font-bold">Verify</button>
-        </div>
-      </div>
-
-      <!-- Set New PIN -->
-      <div id="pinResetView" class="hidden">
-        <div class="text-3xl mb-1">✅</div>
-        <h2 class="text-lg font-bold mb-1">Set New PIN</h2>
-        <p class="text-xs text-slate-500 mb-3">Enter a new 4-digit Parent PIN:</p>
-        <input id="resetNewPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
-          class="w-full text-center tracking-[0.5em] font-bold text-xl py-2.5 px-4 rounded-2xl bg-white border border-slate-200 mb-2 focus:outline-none focus:ring-2 focus:ring-pink-300" />
-        <p id="resetPinError" class="text-xs font-bold text-rose-500 h-4 mb-2"></p>
-        <button onclick="saveResetPin()" class="w-full btn-primary py-2.5 rounded-2xl text-sm font-bold">Save & Unlock</button>
-      </div>
+      <div id="avatarPickerGrid" class="grid grid-cols-4 gap-2.5"></div>
+      <button onclick="resetAvatarToDefault()" class="w-full py-2.5 rounded-xl bg-stone-100 text-stone-600 text-xs font-semibold border-0 cursor-pointer">
+        Use Default Sparkles
+      </button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'alayna_brainy_quest_v1';
+    const STORAGE_KEY = 'alaynas_brainy_quest_v1';
+    const TIMER_SECONDS = 45;
+    const AVATARS = ['🦁', '🐼', '🦄', '🚀', '🐸', '🌟', '🦊', '🐱', '🦖', '🐧', '🦋', '🐻'];
 
-    // Studying-Cat Mascot SVG
-    const CAT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
-      <defs>
-        <linearGradient id="catBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f7d6e8"/>
-          <stop offset="50%" stop-color="#e3d5ff"/>
-          <stop offset="100%" stop-color="#d4f1f4"/>
-        </linearGradient>
-      </defs>
-      <rect width="180" height="180" rx="40" fill="url(#catBg)"/>
-      <circle cx="34" cy="46" r="5" fill="#ffe066"/>
-      <circle cx="144" cy="40" r="6" fill="#ffe066"/>
-      <rect x="18" y="132" width="144" height="32" rx="10" fill="#e6c3a5"/>
-      <path d="M48 128 Q72 118 90 128 Q108 118 132 128 L128 148 Q108 140 90 148 Q72 140 52 148 Z" fill="#ffffff" stroke="#8ecae6" stroke-width="4"/>
-      <line x1="90" y1="128" x2="90" y2="148" stroke="#8ecae6" stroke-width="3"/>
-      <polygon points="56,64 62,36 82,56" fill="#f4b183"/>
-      <polygon points="124,64 118,36 98,56" fill="#f4b183"/>
-      <polygon points="62,60 65,44 76,55" fill="#ffccd5"/>
-      <polygon points="118,60 115,44 104,55" fill="#ffccd5"/>
-      <ellipse cx="90" cy="86" rx="42" ry="36" fill="#fff8f0" stroke="#f4b183" stroke-width="5"/>
-      <circle cx="72" cy="86" r="12" fill="none" stroke="#6d4c41" stroke-width="4"/>
-      <circle cx="108" cy="86" r="12" fill="none" stroke="#6d4c41" stroke-width="4"/>
-      <line x1="84" y1="86" x2="96" y2="86" stroke="#6d4c41" stroke-width="4"/>
-      <circle cx="72" cy="86" r="4.5" fill="#4a3728"/>
-      <circle cx="108" cy="86" r="4.5" fill="#4a3728"/>
-      <polygon points="86,98 94,98 90,103" fill="#ff8fab"/>
-      <path d="M84 106 Q90 111 96 106" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linecap="round"/>
-      <polygon points="90,26 120,38 90,50 60,38" fill="#4a4063"/>
-      <line x1="118" y1="39" x2="118" y2="55" stroke="#ffd166" stroke-width="3"/>
-      <circle cx="118" cy="56" r="3.5" fill="#ffd166"/>
-    </svg>`;
-
-    // 6 Pastel Colour Themes
-    const THEMES = {
-      pink_lavender: {
-        name: 'Pink & Lavender',
-        swatch: 'linear-gradient(135deg, #f9c6d9, #d8c3ff)',
-        bg: 'linear-gradient(135deg, #ffe3ee 0%, #efe3ff 55%, #fff0f6 100%)',
-        primary: '#c85a9a',
-        primaryHover: '#ad4683',
-        primarySoft: '#fcebf5',
-        themeColor: '#f9c6d9'
-      },
-      mint_cream: {
-        name: 'Mint & Cream',
-        swatch: 'linear-gradient(135deg, #b8f2e6, #fff5d6)',
-        bg: 'linear-gradient(135deg, #ddf9f2 0%, #fffbe6 55%, #e8fcf6 100%)',
-        primary: '#2a9d8f',
-        primaryHover: '#218276',
-        primarySoft: '#e4f7f4',
-        themeColor: '#b8f2e6'
-      },
-      peach_butter: {
-        name: 'Peach & Butter',
-        swatch: 'linear-gradient(135deg, #ffcdb2, #fff1a8)',
-        bg: 'linear-gradient(135deg, #ffe8db 0%, #fff7d6 55%, #fff0e6 100%)',
-        primary: '#e07a5f',
-        primaryHover: '#c9654b',
-        primarySoft: '#fff0ea',
-        themeColor: '#ffcdb2'
-      },
-      sky_lilac: {
-        name: 'Soft Sky & Lilac',
-        swatch: 'linear-gradient(135deg, #bde0fe, #cdb4db)',
-        bg: 'linear-gradient(135deg, #e0f2ff 0%, #efe6fa 55%, #e8f6ff 100%)',
-        primary: '#5e81ac',
-        primaryHover: '#4a6b94',
-        primarySoft: '#edf3fa',
-        themeColor: '#bde0fe'
-      },
-      matcha_vanilla: {
-        name: 'Matcha & Vanilla',
-        swatch: 'linear-gradient(135deg, #cce3c4, #faf3dd)',
-        bg: 'linear-gradient(135deg, #e6f2e2 0%, #fdf8e7 55%, #eef7eb 100%)',
-        primary: '#5f8d4e',
-        primaryHover: '#4c753d',
-        primarySoft: '#edf5ea',
-        themeColor: '#cce3c4'
-      },
-      berry_rose: {
-        name: 'Berry & Rose',
-        swatch: 'linear-gradient(135deg, #ffc8dd, #f4978e)',
-        bg: 'linear-gradient(135deg, #ffe6f0 0%, #fde2e4 55%, #fff0f5 100%)',
-        primary: '#c94f7c',
-        primaryHover: '#ad3e67',
-        primarySoft: '#fdeaf1',
-        themeColor: '#ffc8dd'
-      }
-    };
-
-    const QUIZ_BANK = [
-      { subject: 'Math', q: 'What is 7 × 6?', options: ['36', '42', '48', '40'], answer: 1 },
-      { subject: 'Math', q: 'What is 95 − 28?', options: ['67', '77', '65', '63'], answer: 0 },
-      { subject: 'Math', q: 'How many sides does an octagon have?', options: ['6', '7', '8', '9'], answer: 2 },
-      { subject: 'Math', q: 'What is half of 84?', options: ['40', '42', '44', '46'], answer: 1 },
-      { subject: 'Science', q: 'Which planet has beautiful rings around it?', options: ['Mars', 'Saturn', 'Venus', 'Mercury'], answer: 1 },
-      { subject: 'Science', q: 'What do bees collect from flowers?', options: ['Nectar', 'Pebbles', 'Leaves', 'Dew'], answer: 0 },
-      { subject: 'Science', q: 'Which organ pumps blood through our body?', options: ['Lungs', 'Brain', 'Heart', 'Stomach'], answer: 2 },
-      { subject: 'Science', q: 'What is water called when it freezes?', options: ['Steam', 'Ice', 'Rain', 'Cloud'], answer: 1 },
-      { subject: 'English', q: 'Choose the synonym for "Brave":', options: ['Scared', 'Courageous', 'Quiet', 'Tiny'], answer: 1 },
-      { subject: 'English', q: 'Which word is a verb (action word)?', options: ['Jump', 'Fluffy', 'Pencil', 'Garden'], answer: 0 },
-      { subject: 'English', q: 'Pick the correct spelling:', options: ['Frend', 'Freind', 'Friend', 'Frendd'], answer: 2 },
-      { subject: 'English', q: 'What is the opposite of "Noisy"?', options: ['Loud', 'Quiet', 'Fast', 'Bright'], answer: 1 }
+    const SUBJECTS = [
+      { id: 'science', name: 'Science', icon: 'fa-flask', color: 'text-rose-500 bg-rose-50', desc: 'Ecosystems, matter, forces & human body' },
+      { id: 'maths', name: 'Maths', icon: 'fa-calculator', color: 'text-orange-500 bg-orange-50', desc: 'Fractions, multiplication, geometry & word problems' },
+      { id: 'english', name: 'English', icon: 'fa-book-open', color: 'text-purple-500 bg-purple-50', desc: 'Grammar, vocabulary, spelling & reading snippets' },
+      { id: 'history_geo', name: 'Geography & History', icon: 'fa-earth-americas', color: 'text-amber-600 bg-amber-50', desc: 'Continents, maps, ancient civilisations & trade' },
+      { id: 'logic', name: 'Logic & Riddles', icon: 'fa-lightbulb', color: 'text-pink-500 bg-pink-50', desc: 'Patterns, deduction, lateral thinking & puzzles' }
     ];
 
-    const DEFAULT_STATE = {
-      theme: 'pink_lavender',
-      parentPin: '1234',
-      stars: 30,
-      streak: 3,
-      completedToday: [],
-      quests: [
-        { id: 'q1', title: 'Read for 15 minutes', icon: '📖', stars: 10 },
-        { id: 'q2', title: 'Practice Math tables', icon: '🧮', stars: 10 },
-        { id: 'q3', title: 'Tidy up study desk', icon: '🧹', stars: 5 },
-        { id: 'q4', title: 'Complete 2 Quick Quizzes', icon: '🧠', stars: 10 }
+    const LEVELS = [
+      { key: 'easy', label: 'Easy', count: 5, pointsPerQ: 10 },
+      { key: 'medium', label: 'Medium', count: 10, pointsPerQ: 15 },
+      { key: 'hard', label: 'Hard', count: 15, pointsPerQ: 20 }
+    ];
+
+    const BADGES = [
+      { id: 'first_win', icon: '🌱', title: 'First Bloom' },
+      { id: 'sci_pro', icon: '🔬', title: 'Lab Star' },
+      { id: 'math_pro', icon: '➗', title: 'Number Ace' },
+      { id: 'eng_pro', icon: '📚', title: 'Word Wizard' },
+      { id: 'geo_pro', icon: '🧭', title: 'Explorer' },
+      { id: 'logic_pro', icon: '🧩', title: 'Puzzle Whiz' },
+      { id: 'med_unlock', icon: '🥈', title: 'Level Up' },
+      { id: 'hard_unlock', icon: '🥇', title: 'Master Mind' },
+      { id: 'prize_goal', icon: '👑', title: 'Prize Champ' }
+    ];
+
+    const QUESTION_BANK = {
+      science: [
+        { topic: 'States of Matter', q: 'When liquid water is heated in a kettle and turns into steam, what process is happening?', opts: ['Condensation', 'Evaporation', 'Freezing', 'Melting'], ans: 1, exp: 'Evaporation happens when liquid gains heat and turns into gas.' },
+        { topic: 'Plants', q: 'Which part of a plant absorbs water and minerals from the soil?', opts: ['Petals', 'Roots', 'Stem', 'Leaves'], ans: 1, exp: 'Roots anchor the plant and take in water and nutrients.' },
+        { topic: 'Forces', q: 'Which surface creates the MOST friction for a rolling toy car?', opts: ['Smooth glass', 'Polished marble', 'Rough carpet', 'Ice rink'], ans: 2, exp: 'Rough textures have more bumps, increasing friction.' },
+        { topic: 'Light', q: 'Why do we see lightning before hearing thunder during a storm?', opts: ['Sound is heavier', 'Light travels faster than sound', 'Thunder starts later', 'Clouds block sound'], ans: 1, exp: 'Light travels much faster through air than sound waves.' },
+        { topic: 'Animals', q: 'A frog starts as a tadpole in water and grows lungs to live on land. This is called:', opts: ['Migration', 'Metamorphosis', 'Hibernation', 'Camouflage'], ans: 1, exp: 'Metamorphosis is a big body change during an animal’s life cycle.' },
+        { topic: 'Magnets', q: 'What happens when you bring the North pole of one magnet close to the North pole of another?', opts: ['They attract', 'They repel', 'They melt', 'Nothing happens'], ans: 1, exp: 'Like poles repel each other; opposite poles attract.' },
+        { topic: 'Digestive System', q: 'Which organ mostly absorbs nutrients from digested food into the blood?', opts: ['Stomach', 'Small intestine', 'Windpipe', 'Heart'], ans: 1, exp: 'The small intestine is lined to absorb nutrients into the bloodstream.' },
+        { topic: 'Sound', q: 'How is sound produced by a vibrating guitar string?', opts: ['It creates heat', 'It pushes air particles in waves', 'It makes light', 'It removes gravity'], ans: 1, exp: 'Vibrations push air into sound waves that reach our ears.' },
+        { topic: 'Earth & Space', q: 'How long does it take Earth to complete one full orbit around the Sun?', opts: ['24 hours', '7 days', 'About 365 days', '28 days'], ans: 2, exp: 'One revolution around the Sun is one year (about 365 days).' },
+        { topic: 'Materials', q: 'Which material is best for making a rain jacket?', opts: ['Cotton', 'Waterproof polyester', 'Cardboard', 'Tissue paper'], ans: 1, exp: 'Waterproof fabric repels rain and keeps you dry.' }
       ],
-      rewards: [
-        { id: 'r1', title: '20 mins Extra Screen Time', icon: '📱', cost: 25 },
-        { id: 'r2', title: 'Ice Cream Treat', icon: '🍦', cost: 40 },
-        { id: 'r3', title: 'Choose Family Movie', icon: '🎬', cost: 50 },
-        { id: 'r4', title: 'Sticker Pack Surprise', icon: '✨', cost: 35 }
+      maths: [
+        { topic: 'Fractions', q: 'Which fraction is equivalent to 1/2?', opts: ['2/6', '3/6', '3/4', '1/4'], ans: 1, exp: '3 out of 6 is half of 6, so 3/6 = 1/2.' },
+        { topic: 'Multiplication', q: 'A bakery packs 8 muffins in each box. How many muffins are in 7 boxes?', opts: ['48', '54', '56', '64'], ans: 2, exp: '8 × 7 = 56 muffins.' },
+        { topic: 'Time', q: 'A lesson starts at 9:35 AM and lasts 45 minutes. What time does it end?', opts: ['10:10 AM', '10:20 AM', '10:30 AM', '10:15 AM'], ans: 1, exp: '9:35 + 25 mins = 10:00; + 20 mins = 10:20 AM.' },
+        { topic: 'Perimeter', q: 'A rectangle has length 9 cm and width 4 cm. What is its perimeter?', opts: ['13 cm', '26 cm', '36 cm', '22 cm'], ans: 1, exp: 'Perimeter = 2 × (9 + 4) = 26 cm.' },
+        { topic: 'Place Value', q: 'In the number 4,829, what is the value of the digit 8?', opts: ['8', '80', '800', '8,000'], ans: 2, exp: 'The 8 is in the hundreds place, so it equals 800.' },
+        { topic: 'Division', q: '96 stickers are shared equally among 4 friends. How many does each get?', opts: ['22', '24', '26', '18'], ans: 1, exp: '96 ÷ 4 = 24 stickers.' },
+        { topic: 'Decimals', q: 'Which decimal is the largest?', opts: ['0.45', '0.5', '0.09', '0.38'], ans: 1, exp: '0.5 is five-tenths, which is greater than 0.45.' },
+        { topic: 'Angles', q: 'How many right angles make a full turn (360°)?', opts: ['2', '3', '4', '6'], ans: 2, exp: 'Each right angle is 90°, and 4 × 90° = 360°.' },
+        { topic: 'Rounding', q: 'What is 674 rounded to the nearest ten?', opts: ['670', '680', '700', '600'], ans: 0, exp: 'The ones digit is 4 (< 5), so it rounds down to 670.' },
+        { topic: 'Word Problems', q: 'Alayna has £20. She buys a book for £6.50. How much change does she get?', opts: ['£14.50', '£13.50', '£12.50', '£13.00'], ans: 1, exp: '£20.00 - £6.50 = £13.50.' }
       ],
-      redeemHistory: []
+      english: [
+        { topic: 'Grammar • Fronted Adverbials', q: 'Which sentence correctly uses a comma after a fronted adverbial?', opts: ['Quickly the rabbit hopped away.', 'Quickly, the rabbit hopped away.', 'Quickly the rabbit, hopped away.', 'Quickly the, rabbit hopped away.'], ans: 1, exp: 'In British curriculum grammar, a fronted adverbial ("Quickly") at the start of a sentence is followed by a comma.' },
+        { topic: 'Spelling • Homophones', q: 'Choose the correct word: "The children put ___ coats on before going outside."', opts: ['there', 'their', 'they\'re', 'thier'], ans: 1, exp: '"Their" shows belonging (the coats belong to the children).' },
+        { topic: 'Vocabulary • Synonyms', q: 'Which word is the BEST synonym for "enormous"?', opts: ['Tiny', 'Gigantic', 'Fragile', 'Gentle'], ans: 1, exp: 'Gigantic means very large, just like enormous.' },
+        { topic: 'Grammar • Punctuation', q: 'Which sentence uses an apostrophe for possession correctly?', opts: ['The girls bag was blue.', 'The girl\'s bag was blue.', 'The girls\'s bag was blue.', 'The girl bag\'s was blue.'], ans: 1, exp: 'For one girl owning a bag, we write "girl\'s".' },
+        { topic: 'Spelling • Year 3/4 List', q: 'Which spelling is CORRECT?', opts: ['becuase', 'believe', 'recieve', 'definately'], ans: 1, exp: '"Believe" follows the i-before-e rule (and is on the UK Year 3/4 spelling list).' },
+        { topic: 'Reading Comprehension', passage: 'Maya noticed dark clouds gathering over the park, so she packed her sketchbook and hurried under the gazebo just as the first raindrops began to tap on the wooden roof.', q: 'Why did Maya hurry under the gazebo?', opts: ['To meet her friends for lunch', 'To shelter from the approaching rain', 'To look for a lost pencil', 'To watch the sunset'], ans: 1, exp: 'The dark clouds and first raindrops show she wanted to stay dry.' },
+        { topic: 'Reading Comprehension', passage: 'Even though the lantern flickered in the cool breeze, Oliver carefully stepped along the winding garden path. He was determined to find the hedgehog before it disappeared into the bushes.', q: 'What does the word "determined" tell us about Oliver?', opts: ['He was feeling sleepy', 'He wanted to give up', 'He was strongly focused on finding the hedgehog', 'He was afraid of the dark'], ans: 2, exp: 'Being determined means trying hard and not giving up easily.' },
+        { topic: 'Vocabulary • Prefixes', q: 'Adding the prefix "un-" to the word "happy" changes its meaning to:', opts: ['Very happy', 'Not happy', 'Happy again', 'Happily'], ans: 1, exp: 'The prefix "un-" means "not" or the opposite.' },
+        { topic: 'Grammar • Conjunctions', q: 'Choose the best subordinating conjunction: "We stayed indoors ___ it was raining heavily."', opts: ['because', 'but', 'and', 'or'], ans: 0, exp: '"Because" introduces the reason why they stayed indoors.' },
+        { topic: 'Reading Comprehension', passage: 'Every Friday afternoon, the school library held a "Quiet Corner" hour. Pupils curled up on bright cushions with comics, atlases, or adventure novels, and the only sound was the soft turning of pages.', q: 'What was the main atmosphere in the library on Friday afternoons?', opts: ['Noisy and rushed', 'Calm and peaceful', 'Cold and empty', 'Busy and loud'], ans: 1, exp: 'The clues "Quiet Corner", "curled up", and "soft turning of pages" show it was calm and peaceful.' }
+      ],
+      history_geo: [
+        { topic: 'Continents', q: 'Which continent is home to both Egypt and Kenya?', opts: ['Asia', 'Africa', 'Europe', 'South America'], ans: 1, exp: 'Both Egypt and Kenya are in Africa.' },
+        { topic: 'Maps', q: 'If you are facing North and turn 90° clockwise, which direction do you face?', opts: ['West', 'South', 'East', 'North-West'], ans: 2, exp: 'Clockwise from North goes to East.' },
+        { topic: 'Ancient History', q: 'Ancient Egyptians built pyramids mainly as:', opts: ['Markets', 'Tombs for pharaohs', 'Libraries', 'Ports'], ans: 1, exp: 'Pyramids were royal tombs built for pharaohs.' },
+        { topic: 'Climate', q: 'Places near the Equator are generally:', opts: ['Very cold all year', 'Warm all year', 'Covered in glaciers', 'Dark for 6 months'], ans: 1, exp: 'The Equator receives direct sunlight most of the year.' },
+        { topic: 'Geography', q: 'What is a narrow strip of land connecting two larger land areas called?', opts: ['Archipelago', 'Isthmus', 'Peninsula', 'Delta'], ans: 1, exp: 'An isthmus connects two larger landmasses.' },
+        { topic: 'Trade & Culture', q: 'Historically, why did cities grow along major rivers like the Nile?', opts: ['No trees', 'Water, farming & transport', 'No animals', 'Extra cold air'], ans: 1, exp: 'Rivers provided fresh water, fertile soil, and trade routes.' },
+        { topic: 'Oceans', q: 'Which ocean is the largest on Earth?', opts: ['Indian Ocean', 'Atlantic Ocean', 'Pacific Ocean', 'Arctic Ocean'], ans: 2, exp: 'The Pacific Ocean covers more area than any other ocean.' },
+        { topic: 'Time Zones', q: 'Why do different countries have different local times?', opts: ['Earth is flat', 'Earth rotates as it orbits', 'Moon blocks clocks', 'Seasons change hours'], ans: 1, exp: 'As Earth rotates, sunlight hits different places at different times.' }
+      ],
+      logic: [
+        { topic: 'Sequences', q: 'What comes next in the pattern: 2, 6, 12, 20, 30, ___?', opts: ['36', '40', '42', '48'], ans: 2, exp: 'Differences are +4, +6, +8, +10, so next is +12 = 42.' },
+        { topic: 'Deduction', q: 'Mia is taller than Leo. Sam is shorter than Leo. Who is the tallest?', opts: ['Leo', 'Sam', 'Mia', 'Cannot tell'], ans: 2, exp: 'Mia > Leo > Sam, so Mia is tallest.' },
+        { topic: 'Riddles', q: 'I have keys but no locks, space but no room, and you can enter but not go outside. What am I?', opts: ['A map', 'A keyboard', 'A castle', 'A suitcase'], ans: 1, exp: 'A computer/tablet keyboard!' },
+        { topic: 'Balance', q: 'If 2 apples = 6 grapes, how many grapes equal 5 apples?', opts: ['12', '15', '18', '20'], ans: 1, exp: '1 apple = 3 grapes, so 5 apples = 15 grapes.' },
+        { topic: 'Odd One Out', q: 'Which word does NOT belong with the others?', opts: ['Triangle', 'Square', 'Sphere', 'Pentagon'], ans: 2, exp: 'A sphere is a 3D shape; the others are 2D polygons.' },
+        { topic: 'Logic Grid', q: 'Three boxes are labelled Apples, Oranges, and Mixed, all wrong. If you pick from Mixed and get an apple, what is in that box?', opts: ['Oranges', 'Apples', 'Mixed', 'Empty'], ans: 1, exp: 'Since all labels are wrong, the box with an apple must be Apples.' },
+        { topic: 'Number Puzzle', q: 'I double a number and add 5 to get 21. What was my starting number?', opts: ['8', '13', '16', '11'], ans: 0, exp: '21 - 5 = 16; half of 16 is 8.' },
+        { topic: 'Calendar Logic', q: 'If today is Wednesday, what day will it be 10 days from now?', opts: ['Friday', 'Saturday', 'Sunday', 'Monday'], ans: 1, exp: '7 days = Wednesday; +3 days = Saturday.' }
+      ]
     };
 
-    let state = structuredClone(DEFAULT_STATE);
-    let parentUnlocked = false;
-    let quizSubject = 'all';
-    let currentQuiz = null;
-    let quizAnswered = false;
-    let pinBuffer = '';
-    let mathAnswer = 0;
+    function defaultState() {
+      const unlocks = {};
+      SUBJECTS.forEach(s => {
+        unlocks[s.id] = { easy: true, medium: false, hard: false, best: { easy: 0, medium: 0, hard: 0 } };
+      });
+      return {
+        points: 0,
+        avatar: null,
+        prizeName: 'Ice Cream & Movie Night',
+        prizeGoal: 500,
+        parentPin: '1234',
+        badges: [],
+        unlocks,
+        activeSession: null
+      };
+    }
+
+    let state = loadState();
+    let activeTab = 'all';
+    let currentSession = null;
+    let timerInterval = null;
+    let soundEnabled = true;
+    let synth = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
-      } catch (e) { console.warn(e); }
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return { ...def, ...parsed, unlocks: { ...def.unlocks, ...(parsed.unlocks || {}) } };
+      } catch {
+        return defaultState();
+      }
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
-      renderAll();
-    }
-
-    function applyTheme() {
-      const t = THEMES[state.theme] || THEMES.pink_lavender;
-      const root = document.documentElement;
-      root.style.setProperty('--bg-gradient', t.bg);
-      root.style.setProperty('--primary', t.primary);
-      root.style.setProperty('--primary-hover', t.primaryHover);
-      root.style.setProperty('--primary-soft', t.primarySoft);
-      document.getElementById('metaThemeColor').setAttribute('content', t.themeColor);
-      document.getElementById('headerIconWrap').innerHTML = CAT_SVG;
-      document.getElementById('modalCatPreview').innerHTML = CAT_SVG;
-      renderPaletteGrid();
-    }
-
-    function selectTheme(key) {
-      if (!THEMES[key]) return;
-      state.theme = key;
-      applyTheme();
-      saveState();
-      showToast(`Theme: ${THEMES[key].name}`, '🎨');
-    }
-
-    function renderPaletteGrid() {
-      document.getElementById('paletteGrid').innerHTML = Object.entries(THEMES).map(([k, t]) => {
-        const active = state.theme === k;
-        return `
-          <button onclick="selectTheme('${k}')"
-            class="p-2.5 rounded-2xl border-2 text-left transition bg-white hover:shadow-sm"
-            style="border-color: ${active ? t.primary : 'rgba(226,232,240,0.85)'}">
-            <div class="w-full h-8 rounded-xl mb-1.5" style="background: ${t.swatch}"></div>
-            <div class="text-[11px] font-bold text-slate-700 leading-tight">${t.name}</div>
-          </button>`;
-      }).join('');
-    }
-
-    function openThemeModal() { applyTheme(); document.getElementById('themeModal').classList.remove('hidden'); }
-    function closeThemeModal() { document.getElementById('themeModal').classList.add('hidden'); }
-
-    function renderAll() {
-      document.getElementById('statStars').textContent = state.stars;
-      document.getElementById('statStreak').textContent = `${state.streak} day${state.streak === 1 ? '' : 's'}`;
-      const lv = Math.floor(state.stars / 50) + 1;
-      document.getElementById('statLevel').textContent = `Lv ${lv}`;
-      document.getElementById('rewardBalance').textContent = state.stars;
-
-      const done = state.quests.filter(q => state.completedToday.includes(q.id)).length;
-      const pct = state.quests.length ? Math.round((done / state.quests.length) * 100) : 0;
-      document.getElementById('progressCount').textContent = `${done} / ${state.quests.length} completed`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
-
-      renderQuests();
-      renderRewards();
-      renderParentLists();
-    }
-
-    function renderQuests() {
-      const el = document.getElementById('questsList');
-      if (!state.quests.length) {
-        el.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center text-sm text-slate-500">No quests yet. Add one in Parent Settings!</div>`;
-        return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById('saveStatusText');
+        if (el) el.innerHTML = '<i class="fa-solid fa-check-circle"></i> Auto-saved on iPad';
+      } catch (e) {
+        console.warn('Save failed:', e);
       }
-      el.innerHTML = state.quests.map(q => {
-        const done = state.completedToday.includes(q.id);
-        return `
-          <button onclick="toggleQuest('${q.id}')"
-            class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3 text-left transition active:scale-[0.98] ${done ? 'opacity-75' : ''}">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 ${done ? 'bg-emerald-100' : 'bg-white'} shadow-sm">
-                ${done ? '✅' : (q.icon || '⭐')}
-              </div>
-              <div class="min-w-0">
-                <div class="font-bold text-sm sm:text-base truncate ${done ? 'line-through text-slate-400' : ''}">${esc(q.title)}</div>
-                <div class="text-xs font-semibold text-amber-600">+${q.stars} stars</div>
-              </div>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-bold flex-shrink-0 ${done ? 'bg-emerald-100 text-emerald-700' : 'btn-soft'}">${done ? 'Done!' : 'Tap'}</span>
-          </button>`;
-      }).join('');
     }
 
-    function toggleQuest(id) {
-      const q = state.quests.find(x => x.id === id);
-      if (!q) return;
-      const idx = state.completedToday.indexOf(id);
-      if (idx === -1) {
-        state.completedToday.push(id);
-        state.stars += Number(q.stars);
-        launchConfetti();
-        showToast(`Yay Alayna! +${q.stars} stars!`, '🎉');
-      } else {
-        state.completedToday.splice(idx, 1);
-        state.stars = Math.max(0, state.stars - Number(q.stars));
+    function playTone(kind) {
+      if (!soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context.state !== 'running') Tone.start();
+        if (!synth) synth = new Tone.Synth().toDestination();
+        if (kind === 'ok') synth.triggerAttackRelease('C6', '16n');
+        if (kind === 'bad') synth.triggerAttackRelease('A2', '12n');
+        if (kind === 'win') synth.triggerAttackRelease('G5', '8n');
+      } catch {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').className = soundEnabled
+        ? 'fa-solid fa-volume-high text-rose-500'
+        : 'fa-solid fa-volume-xmark text-stone-400';
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      saveState();
+      return copy;
     }
 
-    function resetTodayQuests() {
-      state.completedToday = [];
-      saveState();
-      showToast("Reset today's quests", '🔄');
-    }
-
-    function setQuizSubject(subj) {
-      quizSubject = subj;
-      ['all', 'Math', 'Science', 'English'].forEach(s => {
-        const b = document.getElementById(`subj-${s}`);
-        b.style.background = s === subj ? 'var(--primary)' : 'transparent';
-        b.style.color = s === subj ? '#fff' : '#475569';
-      });
-      nextQuestion();
-    }
-
-    function nextQuestion() {
-      quizAnswered = false;
-      const pool = quizSubject === 'all' ? QUIZ_BANK : QUIZ_BANK.filter(i => i.subject === quizSubject);
-      currentQuiz = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById('quizBadge').textContent = currentQuiz.subject;
-      document.getElementById('quizQuestion').textContent = currentQuiz.q;
-      document.getElementById('quizFeedback').classList.add('hidden');
-      document.getElementById('nextQuizBtn').classList.add('hidden');
-      document.getElementById('quizOptions').innerHTML = currentQuiz.options.map((o, i) => `
-        <button onclick="answerQuiz(${i})" id="qopt-${i}"
-          class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 font-bold text-left text-sm sm:text-base transition active:scale-[0.98]">
-          ${esc(o)}
-        </button>`).join('');
-    }
-
-    function answerQuiz(i) {
-      if (quizAnswered || !currentQuiz) return;
-      quizAnswered = true;
-      const fb = document.getElementById('quizFeedback');
-      fb.classList.remove('hidden');
-      if (i === currentQuiz.answer) {
-        document.getElementById(`qopt-${i}`).className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800 text-left text-sm sm:text-base';
-        fb.className = 'mt-4 p-3.5 rounded-2xl text-sm font-semibold bg-emerald-50 text-emerald-700';
-        fb.textContent = '🎉 Purr-fect! +5 stars earned!';
-        state.stars += 5;
-        launchConfetti();
-        saveState();
-      } else {
-        document.getElementById(`qopt-${i}`).className = 'p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-rose-700 text-left text-sm sm:text-base';
-        document.getElementById(`qopt-${currentQuiz.answer}`).className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800 text-left text-sm sm:text-base';
-        fb.className = 'mt-4 p-3.5 rounded-2xl text-sm font-semibold bg-rose-50 text-rose-700';
-        fb.textContent = `Good try! The answer is "${currentQuiz.options[currentQuiz.answer]}".`;
+    function buildQuestionSet(subjectId, count) {
+      const pool = QUESTION_BANK[subjectId];
+      const set = [];
+      while (set.length < count) {
+        const batch = shuffle(pool);
+        for (const item of batch) {
+          if (set.length >= count) break;
+          const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+          const shuffledOpts = shuffle(indexed);
+          set.push({
+            topic: item.topic,
+            q: item.q,
+            passage: item.passage || null,
+            opts: shuffledOpts.map(o => o.text),
+            ans: shuffledOpts.findIndex(o => o.isCorrect),
+            exp: item.exp
+          });
+        }
       }
-      document.getElementById('nextQuizBtn').classList.remove('hidden');
+      return set;
     }
 
-    function renderRewards() {
-      document.getElementById('rewardsList').innerHTML = state.rewards.map(r => {
-        const ok = state.stars >= r.cost;
+    function renderDashboard() {
+      const headerAvatar = document.getElementById('headerAvatar');
+      if (headerAvatar) {
+        headerAvatar.innerHTML = state.avatar
+          ? state.avatar
+          : '<i class="fa-solid fa-sparkles text-lg"></i>';
+      }
+      document.getElementById('headerPoints').textContent = state.points;
+      document.getElementById('totalPointsDisplay').textContent = state.points;
+      document.getElementById('prizeGoalDisplay').textContent = state.prizeGoal;
+      document.getElementById('prizeTitleDisplay').textContent = state.prizeName;
+
+      const pct = Math.min(100, Math.round((state.points / Math.max(1, state.prizeGoal)) * 100));
+      document.getElementById('prizeProgressBar').style.width = pct + '%';
+      const rem = Math.max(0, state.prizeGoal - state.points);
+      document.getElementById('prizeRemainingText').textContent =
+        rem === 0 ? 'Prize goal reached!' : `${rem} points left to unlock your prize!`;
+
+      if (state.points >= state.prizeGoal) awardBadge('prize_goal');
+
+      document.getElementById('badgeCountText').textContent = `${state.badges.length} / ${BADGES.length}`;
+      document.getElementById('gardenBadges').innerHTML = BADGES.map(b => {
+        const earned = state.badges.includes(b.id);
         return `
-          <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm flex-shrink-0">${r.icon || '🎁'}</div>
-              <div class="min-w-0">
-                <div class="font-bold text-sm sm:text-base truncate">${esc(r.title)}</div>
-                <div class="text-xs font-bold text-amber-600">${r.cost} ⭐</div>
-              </div>
-            </div>
-            <button onclick="redeemReward('${r.id}')" ${ok ? '' : 'disabled'}
-              class="px-4 py-2 rounded-2xl text-xs font-bold flex-shrink-0 ${ok ? 'btn-primary' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
-              Redeem
-            </button>
+          <div title="${b.title}" class="rounded-xl p-2 ${earned ? 'bg-white shadow-sm' : 'bg-white/50 opacity-50'}">
+            <div class="text-xl">${b.icon}</div>
+            <div class="text-[10px] font-medium text-stone-600 truncate mt-0.5">${b.title}</div>
           </div>`;
       }).join('');
 
-      const hist = document.getElementById('redeemHistory');
-      hist.innerHTML = state.redeemHistory.length
-        ? state.redeemHistory.slice(0, 6).map(h => `
-            <div class="flex justify-between py-1.5 border-b border-slate-100 last:border-0 text-xs">
-              <span><b>${esc(h.title)}</b></span>
-              <span class="text-slate-400">-${h.cost} ⭐</span>
-            </div>`).join('')
-        : `<p class="text-xs text-slate-400">No rewards redeemed yet. Keep completing quests!</p>`;
-    }
-
-    function redeemReward(id) {
-      const r = state.rewards.find(x => x.id === id);
-      if (!r || state.stars < r.cost) return;
-      state.stars -= r.cost;
-      state.redeemHistory.unshift({ title: r.title, cost: r.cost, date: new Date().toISOString() });
-      launchConfetti();
-      saveState();
-      showToast(`Redeemed "${r.title}"!`, '🎁');
-    }
-
-    function switchTab(tab) {
-      ['quests', 'quiz', 'rewards', 'parent'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
-      });
-      if (tab === 'quiz' && !currentQuiz) setQuizSubject('all');
-    }
-
-    function requestParentTab() {
-      if (parentUnlocked) switchTab('parent');
-      else openPinModal();
-    }
-
-    function openPinModal() {
-      pinBuffer = '';
-      updatePinDots();
-      document.getElementById('pinError').textContent = '';
-      document.getElementById('pinEntryView').classList.remove('hidden');
-      document.getElementById('pinForgotView').classList.add('hidden');
-      document.getElementById('pinResetView').classList.add('hidden');
-      document.getElementById('pinModal').classList.remove('hidden');
-    }
-    function closePinModal() { document.getElementById('pinModal').classList.add('hidden'); }
-
-    function updatePinDots() {
-      const dots = document.getElementById('pinDots').children;
-      for (let i = 0; i < 4; i++) {
-        dots[i].className = i < pinBuffer.length
-          ? 'w-4 h-4 rounded-full scale-110 transition'
-          : 'w-4 h-4 rounded-full bg-slate-200 transition';
-        dots[i].style.background = i < pinBuffer.length ? 'var(--primary)' : '';
-      }
-    }
-
-    function pressPinKey(n) {
-      if (pinBuffer.length >= 4) return;
-      pinBuffer += n;
-      updatePinDots();
-      if (pinBuffer.length === 4) {
-        if (pinBuffer === (state.parentPin || '1234')) {
-          parentUnlocked = true;
-          closePinModal();
-          switchTab('parent');
-          showToast('Parent Settings unlocked!', '🔓');
-        } else {
-          document.getElementById('pinError').textContent = 'Incorrect PIN.';
-          setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 450);
-        }
-      }
-    }
-    function backspacePin() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
-
-    function openForgotPinView() {
-      const a = Math.floor(11 + Math.random() * 9);
-      const b = Math.floor(11 + Math.random() * 8);
-      mathAnswer = a * b;
-      document.getElementById('mathChallengeText').textContent = `${a} × ${b} = ?`;
-      document.getElementById('mathChallengeAnswer').value = '';
-      document.getElementById('mathChallengeError').textContent = '';
-      document.getElementById('pinEntryView').classList.add('hidden');
-      document.getElementById('pinForgotView').classList.remove('hidden');
-    }
-    function backToPinEntry() {
-      document.getElementById('pinForgotView').classList.add('hidden');
-      document.getElementById('pinEntryView').classList.remove('hidden');
-    }
-    function verifyMathChallenge() {
-      const val = parseInt(document.getElementById('mathChallengeAnswer').value, 10);
-      if (val === mathAnswer) {
-        document.getElementById('resetNewPinInput').value = '';
-        document.getElementById('resetPinError').textContent = '';
-        document.getElementById('pinForgotView').classList.add('hidden');
-        document.getElementById('pinResetView').classList.remove('hidden');
+      const banner = document.getElementById('resumeBanner');
+      if (state.activeSession) {
+        const subj = SUBJECTS.find(s => s.id === state.activeSession.subjectId);
+        const lvl = LEVELS.find(l => l.key === state.activeSession.levelKey);
+        document.getElementById('resumeDetails').textContent =
+          `${subj.name} • ${lvl.label} (Question ${state.activeSession.index + 1} of ${state.activeSession.questions.length})`;
+        banner.classList.remove('hidden');
       } else {
-        document.getElementById('mathChallengeError').textContent = 'Try again!';
+        banner.classList.add('hidden');
+      }
+
+      const tabDefs = [{ id: 'all', name: 'All' }, ...SUBJECTS.map(s => ({ id: s.id, name: s.name.split(' ')[0] }))];
+      document.getElementById('subjectTabs').innerHTML = tabDefs.map(t => `
+        <button onclick="setTab('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border-0 cursor-pointer ${
+          activeTab === t.id ? 'pastel-grad' : 'bg-transparent text-stone-600'
+        }">${t.name}</button>
+      `).join('');
+
+      const visible = activeTab === 'all' ? SUBJECTS : SUBJECTS.filter(s => s.id === activeTab);
+      document.getElementById('subjectsGrid').innerHTML = visible.map(subj => {
+        const u = state.unlocks[subj.id];
+        return `
+          <div class="soft-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl ${subj.color} flex items-center justify-center text-xl flex-shrink-0">
+                <i class="fa-solid ${subj.icon}"></i>
+              </div>
+              <div>
+                <h4 class="font-display text-lg font-bold text-stone-800 m-0">${subj.name}</h4>
+                <p class="text-xs text-stone-500 mt-0.5 m-0">${subj.desc}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              ${LEVELS.map(lvl => {
+                const unlocked = u[lvl.key];
+                const best = u.best[lvl.key] || 0;
+                return `
+                  <button ${unlocked ? `onclick="startQuest('${subj.id}', '${lvl.key}')"` : 'disabled'}
+                    class="p-3 rounded-2xl border text-left ${
+                      unlocked
+                        ? 'bg-white border-orange-200 cursor-pointer'
+                        : 'bg-stone-50 border-stone-200 opacity-60 cursor-not-allowed'
+                    }">
+                    <div class="flex items-center justify-between">
+                      <span class="font-display font-bold text-xs text-stone-800">${lvl.label}</span>
+                      <i class="fa-solid ${unlocked ? 'fa-play text-rose-500' : 'fa-lock text-stone-400'} text-[10px]"></i>
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-1 mb-0">${lvl.count} Qs</p>
+                    <p class="text-[10px] font-semibold text-orange-600 mt-0.5 mb-0">Best: ${best}/${lvl.count}</p>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setTab(id) {
+      activeTab = id;
+      renderDashboard();
+    }
+
+    function startQuest(subjectId, levelKey) {
+      const lvl = LEVELS.find(l => l.key === levelKey);
+      currentSession = {
+        subjectId,
+        levelKey,
+        questions: buildQuestionSet(subjectId, lvl.count),
+        index: 0,
+        score: 0,
+        answered: false
+      };
+      state.activeSession = currentSession;
+      saveState();
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function resumeSession() {
+      if (!state.activeSession) return;
+      currentSession = state.activeSession;
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function discardSavedSession() {
+      state.activeSession = null;
+      saveState();
+      renderDashboard();
+    }
+
+    function saveAndExitQuiz() {
+      clearInterval(timerInterval);
+      if (currentSession) {
+        state.activeSession = currentSession;
+        saveState();
+      }
+      goHome();
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      showView('dashboardView');
+      renderDashboard();
+    }
+
+    function showView(id) {
+      ['dashboardView', 'quizView', 'summaryView'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      clearInterval(timerInterval);
+      const s = currentSession;
+      const subj = SUBJECTS.find(x => x.id === s.subjectId);
+      const lvl = LEVELS.find(x => x.key === s.levelKey);
+      const q = s.questions[s.index];
+
+      s.answered = false;
+      document.getElementById('quizSubjectLabel').textContent = `${subj.name} • ${lvl.label}`;
+      document.getElementById('quizProgressLabel').textContent = `Question ${s.index + 1} of ${s.questions.length}`;
+      document.getElementById('quizScore').textContent = s.score;
+      document.getElementById('quizBar').style.width = `${(s.index / s.questions.length) * 100}%`;
+      document.getElementById('questionTopicTag').textContent = q.topic;
+      document.getElementById('questionPrompt').textContent = q.q;
+      const passageBox = document.getElementById('passageBox');
+      if (q.passage) {
+        passageBox.textContent = q.passage;
+        passageBox.classList.remove('hidden');
+      } else {
+        passageBox.classList.add('hidden');
+        passageBox.textContent = '';
+      }
+      document.getElementById('feedbackBox').classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('optionsList').innerHTML = q.opts.map((opt, i) => `
+        <button onclick="submitAnswer(${i})"
+          class="option-btn w-full text-left p-4 rounded-2xl border border-orange-200 bg-white flex items-center gap-3.5 cursor-pointer">
+          <span class="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 font-bold text-xs flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+          <span class="text-sm sm:text-base font-medium text-stone-800">${opt}</span>
+        </button>
+      `).join('');
+
+      let left = TIMER_SECONDS;
+      document.getElementById('timerText').textContent = left;
+      timerInterval = setInterval(() => {
+        left--;
+        document.getElementById('timerText').textContent = Math.max(0, left);
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          submitAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    function submitAnswer(choice) {
+      if (currentSession.answered) return;
+      currentSession.answered = true;
+      clearInterval(timerInterval);
+
+      const q = currentSession.questions[currentSession.index];
+      const buttons = document.querySelectorAll('#optionsList button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.ans) btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3.5';
+        else if (idx === choice) btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 flex items-center gap-3.5';
+      });
+
+      const isCorrect = choice === q.ans;
+      if (isCorrect) {
+        currentSession.score++;
+        document.getElementById('quizScore').textContent = currentSession.score;
+        playTone('ok');
+      } else {
+        playTone('bad');
+      }
+
+      const box = document.getElementById('feedbackBox');
+      const icon = document.getElementById('feedbackIcon');
+      const heading = document.getElementById('feedbackHeading');
+      box.className = `rounded-2xl p-4 border space-y-3 pop-in ${
+        isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
+      }`;
+      icon.className = `w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 text-white ${
+        isCorrect ? 'bg-emerald-500' : 'bg-rose-500'
+      }`;
+      icon.innerHTML = `<i class="fa-solid ${isCorrect ? 'fa-check' : 'fa-info'}"></i>`;
+      heading.textContent = isCorrect ? 'Awesome job!' : (choice === -1 ? "Time's up! Here's why:" : 'Good try! Did you know?');
+      document.getElementById('feedbackText').textContent = q.exp;
+
+      const isLast = currentSession.index === currentSession.questions.length - 1;
+      document.querySelector('#nextBtn span').textContent = isLast ? 'See Results' : 'Next Question';
+
+      state.activeSession = currentSession;
+      saveState();
+    }
+
+    function nextQuestion() {
+      currentSession.index++;
+      if (currentSession.index < currentSession.questions.length) {
+        state.activeSession = currentSession;
+        saveState();
+        renderQuestion();
+      } else {
+        finishQuest();
       }
     }
-    function saveResetPin() {
-      const next = document.getElementById('resetNewPinInput').value.trim();
-      if (!/^\d{4}$/.test(next)) {
-        document.getElementById('resetPinError').textContent = 'Enter 4 digits.';
+
+    function finishQuest() {
+      const s = currentSession;
+      const lvl = LEVELS.find(l => l.key === s.levelKey);
+      const earned = s.score * lvl.pointsPerQ;
+
+      state.points += earned;
+      const u = state.unlocks[s.subjectId];
+      u.best[s.levelKey] = Math.max(u.best[s.levelKey] || 0, s.score);
+
+      let unlockMsg = 'Keep practicing!';
+      if (s.levelKey === 'easy' && s.score >= 5) {
+        u.medium = true;
+        unlockMsg = 'Medium Unlocked!';
+        awardBadge('med_unlock');
+      } else if (s.levelKey === 'medium' && s.score >= 4) {
+        u.hard = true;
+        unlockMsg = 'Hard Unlocked!';
+        awardBadge('hard_unlock');
+      } else if (s.levelKey === 'hard' && s.score >= 10) {
+        unlockMsg = 'Quest Mastered!';
+      }
+
+      awardBadge('first_win');
+      const subjectBadgeMap = { science: 'sci_pro', maths: 'math_pro', english: 'eng_pro', history_geo: 'geo_pro', logic: 'logic_pro' };
+      if (s.score >= Math.ceil(s.questions.length * 0.6)) awardBadge(subjectBadgeMap[s.subjectId]);
+
+      state.activeSession = null;
+      saveState();
+      playTone('win');
+
+      document.getElementById('summaryTitle').textContent = 'Quest Complete!';
+      document.getElementById('summarySubtitle').textContent = `You finished ${s.questions.length} ${lvl.label} questions.`;
+      document.getElementById('summaryScore').textContent = `${s.score}/${s.questions.length}`;
+      document.getElementById('summaryPoints').textContent = `+${earned}`;
+      document.getElementById('summaryUnlock').textContent = unlockMsg;
+
+      showView('summaryView');
+    }
+
+    function replayCurrentLevel() {
+      if (!currentSession) return goHome();
+      startQuest(currentSession.subjectId, currentSession.levelKey);
+    }
+
+    function awardBadge(id) {
+      if (!state.badges.includes(id)) state.badges.push(id);
+    }
+
+    function selectAvatar(emoji) {
+      state.avatar = emoji;
+      saveState();
+      renderDashboard();
+      renderAvatarGrids();
+      closeAvatarModal();
+    }
+
+    function resetAvatarToDefault() {
+      state.avatar = null;
+      saveState();
+      renderDashboard();
+      renderAvatarGrids();
+      closeAvatarModal();
+    }
+
+    function renderAvatarGrids() {
+      const modalGrid = document.getElementById('avatarPickerGrid');
+      if (modalGrid) {
+        modalGrid.innerHTML = AVATARS.map(a => `
+          <button onclick="selectAvatar('${a}')"
+            class="p-3 rounded-2xl border-2 text-2xl cursor-pointer transition active:scale-95 ${
+              state.avatar === a ? 'border-orange-400 bg-orange-50' : 'border-stone-200 bg-white'
+            }">${a}</button>
+        `).join('');
+      }
+      const settingsGrid = document.getElementById('settingsAvatarGrid');
+      if (settingsGrid) {
+        settingsGrid.innerHTML = AVATARS.map(a => `
+          <button onclick="selectAvatar('${a}')"
+            class="p-2 rounded-xl border-2 text-lg cursor-pointer ${
+              state.avatar === a ? 'border-orange-400 bg-orange-50' : 'border-stone-200 bg-white'
+            }">${a}</button>
+        `).join('');
+      }
+    }
+
+    function openAvatarModal() {
+      renderAvatarGrids();
+      const modal = document.getElementById('avatarModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAvatarModal() {
+      const modal = document.getElementById('avatarModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSettingsModal() {
+      renderAvatarGrids();
+      document.getElementById('inputPinAttempt').value = '';
+      document.getElementById('pinErrorText').textContent = '';
+      document.getElementById('pinGateSection').classList.remove('hidden');
+      document.getElementById('settingsContent').classList.add('hidden');
+      document.getElementById('inputPrizeName').value = state.prizeName;
+      document.getElementById('inputPrizeGoal').value = state.prizeGoal;
+      document.getElementById('modalCurrentPoints').textContent = state.points;
+      document.getElementById('inputRedeemAmount').value = state.prizeGoal;
+      document.getElementById('inputNewPin').value = '';
+      document.getElementById('settingsFeedback').textContent = '';
+      document.getElementById('settingsModal').classList.remove('hidden');
+      document.getElementById('settingsModal').classList.add('flex');
+    }
+
+    function unlockParentSettings() {
+      const attempt = document.getElementById('inputPinAttempt').value.trim();
+      if (attempt === (state.parentPin || '1234')) {
+        document.getElementById('pinGateSection').classList.add('hidden');
+        document.getElementById('settingsContent').classList.remove('hidden');
+        document.getElementById('pinErrorText').textContent = '';
+      } else {
+        document.getElementById('pinErrorText').textContent = 'Incorrect PIN. Please try again.';
+        document.getElementById('inputPinAttempt').value = '';
+      }
+    }
+
+    function redeemPoints() {
+      const amount = parseInt(document.getElementById('inputRedeemAmount').value, 10);
+      if (!amount || amount <= 0) {
+        document.getElementById('settingsFeedback').textContent = 'Enter a valid number of points to deduct.';
         return;
       }
-      state.parentPin = next;
-      parentUnlocked = true;
+      state.points = Math.max(0, state.points - amount);
       saveState();
-      closePinModal();
-      switchTab('parent');
-      showToast('New PIN saved!', '🔐');
+      renderDashboard();
+      document.getElementById('modalCurrentPoints').textContent = state.points;
+      document.getElementById('settingsFeedback').textContent = `Deducted ${amount} pts! Remaining: ${state.points} pts.`;
     }
 
     function changeParentPin() {
-      const next = document.getElementById('newPinInput').value.trim();
-      if (!/^\d{4}$/.test(next)) return showToast('PIN must be 4 digits', '⚠️');
-      state.parentPin = next;
-      document.getElementById('newPinInput').value = '';
-      saveState();
-      showToast('Parent PIN updated!', '🔐');
-    }
-    function lockParentNow() { parentUnlocked = false; switchTab('quests'); showToast('Locked', '🔒'); }
-
-    function adjustStars(delta) { state.stars = Math.max(0, state.stars + delta); saveState(); }
-    function adjustStreak(delta) { state.streak = Math.max(1, state.streak + delta); saveState(); }
-    function resetAllStars() { state.stars = 0; saveState(); showToast('Stars reset to 0', '🔄'); }
-
-    function renderParentLists() {
-      document.getElementById('parentQuestsList').innerHTML = state.quests.map(q => `
-        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-white/85 border border-slate-100 text-sm">
-          <span>${q.icon || '⭐'} <b>${esc(q.title)}</b> (+${q.stars})</span>
-          <button onclick="deleteQuest('${q.id}')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-[11px] font-bold text-rose-600">Delete</button>
-        </div>`).join('');
-
-      document.getElementById('parentRewardsList').innerHTML = state.rewards.map(r => `
-        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-white/85 border border-slate-100 text-sm">
-          <span>${r.icon || '🎁'} <b>${esc(r.title)}</b> (${r.cost} ⭐)</span>
-          <button onclick="deleteReward('${r.id}')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-[11px] font-bold text-rose-600">Delete</button>
-        </div>`).join('');
-    }
-
-    function addQuest() {
-      const title = document.getElementById('newQuestTitle').value.trim();
-      const stars = Math.max(1, parseInt(document.getElementById('newQuestStars').value, 10) || 5);
-      if (!title) return;
-      state.quests.push({ id: 'q_' + Date.now(), title, icon: '⭐', stars });
-      document.getElementById('newQuestTitle').value = '';
-      saveState();
-    }
-    function deleteQuest(id) { state.quests = state.quests.filter(q => q.id !== id); saveState(); }
-
-    function addReward() {
-      const title = document.getElementById('newRewardTitle').value.trim();
-      const cost = Math.max(1, parseInt(document.getElementById('newRewardCost').value, 10) || 25);
-      if (!title) return;
-      state.rewards.push({ id: 'r_' + Date.now(), title, icon: '🎁', cost });
-      document.getElementById('newRewardTitle').value = '';
-      saveState();
-    }
-    function deleteReward(id) { state.rewards = state.rewards.filter(r => r.id !== id); saveState(); }
-
-    let toastTimer = null;
-    function showToast(msg, icon = '🐾') {
-      const el = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      document.getElementById('toastIcon').textContent = icon;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    function launchConfetti() {
-      const c = document.getElementById('confettiCanvas');
-      const ctx = c.getContext('2d');
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
-      const colors = ['#f9c6d9', '#d8c3ff', '#b8f2e6', '#ffd166', '#ff9f43', '#c85a9a'];
-      const pts = Array.from({ length: 44 }, () => ({
-        x: Math.random() * c.width, y: c.height * 0.25,
-        vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 8 - 2,
-        s: 6 + Math.random() * 5, col: colors[Math.floor(Math.random() * colors.length)], life: 70
-      }));
-      function step() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        let alive = false;
-        pts.forEach(p => {
-          if (p.life > 0) {
-            alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.life--;
-            ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.s, p.s * 0.7);
-          }
-        });
-        if (alive) requestAnimationFrame(step);
-        else ctx.clearRect(0, 0, c.width, c.height);
+      const newPin = document.getElementById('inputNewPin').value.trim();
+      if (!/^\d{4}$/.test(newPin)) {
+        document.getElementById('settingsFeedback').textContent = 'PIN must be exactly 4 digits.';
+        return;
       }
-      requestAnimationFrame(step);
+      state.parentPin = newPin;
+      saveState();
+      document.getElementById('inputNewPin').value = '';
+      document.getElementById('settingsFeedback').textContent = 'Parent PIN updated!';
     }
 
-    window.addEventListener('load', () => {
-      loadState();
-      applyTheme();
-      renderAll();
-    });
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+      document.getElementById('settingsModal').classList.remove('flex');
+    }
+
+    function savePrizeSettings() {
+      const name = document.getElementById('inputPrizeName').value.trim();
+      const goal = parseInt(document.getElementById('inputPrizeGoal').value, 10);
+      if (name) state.prizeName = name;
+      if (goal && goal >= 50) state.prizeGoal = goal;
+      saveState();
+      renderDashboard();
+      document.getElementById('settingsFeedback').textContent = 'Prize settings saved!';
+    }
+
+    function exportSaveCode() {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const box = document.getElementById('saveCodeBox');
+      box.value = code;
+      box.select();
+      document.execCommand('copy');
+      document.getElementById('settingsFeedback').textContent = 'Save code copied!';
+    }
+
+    function importSaveCode() {
+      try {
+        const raw = document.getElementById('saveCodeBox').value.trim();
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        state = { ...defaultState(), ...parsed };
+        saveState();
+        renderDashboard();
+        document.getElementById('settingsFeedback').textContent = 'Progress restored!';
+      } catch {
+        document.getElementById('settingsFeedback').textContent = 'Invalid save code.';
+      }
+    }
+
+    function resetAllProgress() {
+      state = defaultState();
+      saveState();
+      renderDashboard();
+      closeSettingsModal();
+    }
+
+    renderDashboard();
   </script>
 </body>
 </html>
