@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Brainy Quest" />
   <title>Alayna's Brainy Quest</title>
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png?v=4" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -621,56 +621,15 @@
       ]
     };
 
-    function buildCatStudySvgDataUri() {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
-          <defs>
-            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fb7185" />
-              <stop offset="100%" stop-color="#fb923c" />
-            </linearGradient>
-          </defs>
-          <rect width="180" height="180" rx="40" fill="url(#bg)" />
-          <circle cx="90" cy="86" r="56" fill="#fffaf5" opacity="0.22" />
-          <!-- Cat ears -->
-          <polygon points="48,74 38,32 76,56" fill="#fff7ed" />
-          <polygon points="132,74 142,32 104,56" fill="#fff7ed" />
-          <polygon points="52,68 46,43 70,58" fill="#fbcfe8" />
-          <polygon points="128,68 134,43 110,58" fill="#fbcfe8" />
-          <!-- Cat head -->
-          <ellipse cx="90" cy="88" rx="48" ry="40" fill="#fff7ed" />
-          <!-- Eyes -->
-          <circle cx="72" cy="84" r="6.5" fill="#292524" />
-          <circle cx="108" cy="84" r="6.5" fill="#292524" />
-          <circle cx="70" cy="81.5" r="2.2" fill="#ffffff" />
-          <circle cx="106" cy="81.5" r="2.2" fill="#ffffff" />
-          <!-- Nose & smile -->
-          <polygon points="90,92 85,98 95,98" fill="#fb7185" />
-          <path d="M80 103 Q85 109 90 102 Q95 109 100 103" fill="none" stroke="#57534e" stroke-width="3" stroke-linecap="round" />
-          <!-- Whiskers -->
-          <line x1="44" y1="90" x2="63" y2="93" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="44" y1="100" x2="63" y2="99" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="136" y1="90" x2="117" y2="93" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="136" y1="100" x2="117" y2="99" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
-          <!-- Open book -->
-          <path d="M36 132 Q63 122 90 132 L90 156 Q63 147 36 156 Z" fill="#ffffff" stroke="#fdba74" stroke-width="2.5" />
-          <path d="M144 132 Q117 122 90 132 L90 156 Q117 147 144 156 Z" fill="#fef3c7" stroke="#fdba74" stroke-width="2.5" />
-          <line x1="90" y1="132" x2="90" y2="156" stroke="#f97316" stroke-width="2.5" />
-        </svg>
-      `.trim();
-      return 'data:image/svg+xml,' + encodeURIComponent(svg);
-    }
-
-    function applyCatAppIcons() {
-      const dataUri = buildCatStudySvgDataUri();
+  function applyCatAppIcons() {
+      const iconUrl = '/apple-touch-icon.png?v=4';
       const fav = document.getElementById('faviconLink');
       const apple = document.getElementById('appleTouchIconLink');
       const preview = document.getElementById('iconInfoPreview');
-      if (fav) fav.href = dataUri;
-      if (apple) apple.href = dataUri;
-      if (preview) preview.src = dataUri;
+      if (fav) fav.href = iconUrl;
+      if (apple) apple.href = iconUrl;
+      if (preview) preview.src = iconUrl;
     }
-
     function defaultState() {
       const unlocks = {};
       SUBJECTS.forEach(s => {
