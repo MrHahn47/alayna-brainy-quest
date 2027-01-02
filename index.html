@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Brainy Quest" />
   <title>Alayna's Brainy Quest</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,7 +21,7 @@
       --coral-accent: #f97316;
       --rose-accent: #ec4899;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -129,6 +134,10 @@
           <i class="fa-solid fa-star text-amber-500"></i>
           <span id="headerPoints">0</span> pts
         </div>
+        <button onclick="openIconInfoModal()" title="App Icon &amp; Add to Home Screen"
+          class="p-2.5 rounded-xl bg-white border border-orange-200 text-stone-600 cursor-pointer">
+          <i class="fa-solid fa-circle-info text-rose-500"></i>
+        </button>
         <button onclick="toggleSound()" id="soundBtn" title="Toggle Sound"
           class="p-2.5 rounded-xl bg-white border border-orange-200 text-stone-600 cursor-pointer">
           <i id="soundIcon" class="fa-solid fa-volume-high text-rose-500"></i>
@@ -187,7 +196,7 @@
             <span class="font-display font-semibold text-stone-800 text-sm">
               <i class="fa-solid fa-seedling text-emerald-600 mr-1"></i> Badge Garden
             </span>
-            <span id="badgeCountText" class="text-xs font-bold text-rose-600">0 / 8</span>
+            <span id="badgeCountText" class="text-xs font-bold text-rose-600">0 / 9</span>
           </div>
           <div id="gardenBadges" class="grid grid-cols-4 gap-2 text-center"></div>
         </div>
@@ -337,7 +346,7 @@
 
       <!-- PIN Gate -->
       <div id="pinGateSection" class="space-y-3 py-2">
-        <p class="text-xs text-stone-500 m-0">Enter your 4-digit Parent PIN to edit prize settings, redeem points, or change backups.</p>
+        <p class="text-xs text-stone-500 m-0">Enter your 4-digit Parent PIN (default <strong>1234</strong>) to edit prize settings, redeem points, or change backups.</p>
         <input id="inputPinAttempt" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN"
           onkeydown="if(event.key==='Enter') unlockParentSettings()"
           class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-center text-lg tracking-widest font-mono" />
@@ -345,6 +354,53 @@
           Unlock Settings
         </button>
         <p id="pinErrorText" class="text-xs text-rose-600 text-center min-h-[16px] m-0"></p>
+        <div class="text-center pt-1">
+          <button type="button" onclick="openPinRecovery()"
+            class="text-xs font-semibold text-orange-600 underline bg-transparent border-0 cursor-pointer">
+            Forgot PIN?
+          </button>
+        </div>
+      </div>
+
+      <!-- Forgot PIN -> Parent Math Check -> Set New PIN -->
+      <div id="pinRecoverySection" class="hidden space-y-3 py-2 bg-orange-50/80 p-4 rounded-2xl border border-orange-200">
+        <div class="flex items-center justify-between">
+          <p class="font-display font-bold text-sm text-stone-800 m-0">Parent PIN Recovery</p>
+          <button type="button" onclick="backToPinGate()" class="text-xs text-stone-500 bg-transparent border-0 cursor-pointer">
+            Back to PIN
+          </button>
+        </div>
+
+        <div id="recoveryMathStep" class="space-y-2.5">
+          <p class="text-xs text-stone-600 m-0">Solve this math check to verify you're a parent:</p>
+          <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-orange-200">
+            <span id="recoveryMathPrompt" class="font-mono font-bold text-sm text-stone-800"></span>
+            <button type="button" onclick="generateRecoveryMath()" title="New math check"
+              class="text-xs text-orange-600 bg-transparent border-0 cursor-pointer">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+          <input id="inputRecoveryAnswer" type="number" inputmode="numeric" placeholder="Your answer"
+            onkeydown="if(event.key==='Enter') verifyRecoveryMath()"
+            class="w-full px-3.5 py-2 rounded-xl border border-orange-200 text-sm bg-white" />
+          <button type="button" onclick="verifyRecoveryMath()" class="w-full py-2.5 rounded-xl bg-stone-800 text-white font-semibold text-xs border-0 cursor-pointer">
+            Verify Math Check
+          </button>
+        </div>
+
+        <div id="recoverySetPinStep" class="hidden space-y-2.5">
+          <p class="text-xs text-emerald-700 font-medium m-0">Verified! Set a new 4-digit Parent PIN:</p>
+          <input id="inputRecoveryNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN"
+            class="w-full px-3.5 py-2 rounded-xl border border-orange-200 text-sm font-mono tracking-widest bg-white" />
+          <input id="inputRecoveryConfirmPin" type="password" inputmode="numeric" maxlength="4" placeholder="Confirm 4-digit PIN"
+            onkeydown="if(event.key==='Enter') saveRecoveredPin()"
+            class="w-full px-3.5 py-2 rounded-xl border border-orange-200 text-sm font-mono tracking-widest bg-white" />
+          <button type="button" onclick="saveRecoveredPin()" class="w-full py-2.5 rounded-xl pastel-grad font-semibold text-xs border-0 cursor-pointer">
+            Set New PIN &amp; Unlock
+          </button>
+        </div>
+
+        <p id="recoveryFeedback" class="text-xs text-rose-600 text-center min-h-[16px] m-0"></p>
       </div>
 
       <!-- Unlocked Settings Content -->
@@ -439,6 +495,42 @@
     </div>
   </div>
 
+  <!-- Icon & Info Modal (Safari Add to Home Screen) -->
+  <div id="iconInfoModal" class="fixed inset-0 z-50 bg-stone-900/40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-md w-full rounded-3xl p-6 space-y-4 pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-stone-800 m-0">
+          <i class="fa-solid fa-mobile-screen-button text-rose-500 mr-1.5"></i> App Icon &amp; Info
+        </h3>
+        <button onclick="closeIconInfoModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 border-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4 bg-orange-50/80 p-4 rounded-2xl border border-orange-200">
+        <img id="iconInfoPreview" alt="Cat studying app icon" class="w-20 h-20 rounded-2xl shadow-sm flex-shrink-0" />
+        <div class="space-y-1">
+          <p class="font-display font-bold text-stone-800 text-base m-0">Cat Studying Icon</p>
+          <p class="text-xs text-stone-600 m-0">Embedded as both the browser tab favicon and iOS <code>apple-touch-icon</code>.</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-display font-semibold text-sm text-stone-800 m-0">Add to iPad / iPhone Home Screen (Safari)</p>
+        <ol class="text-xs sm:text-sm text-stone-600 space-y-2 pl-5 m-0">
+          <li>Open <strong>alayna-brainy-quest.vercel.app</strong> in <strong>Safari</strong>.</li>
+          <li>Tap the <strong>Share</strong> button (square with an up arrow).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Confirm the name (<strong>Brainy Quest</strong>) and tap <strong>Add</strong>.</li>
+        </ol>
+      </div>
+
+      <p class="text-xs text-stone-500 m-0">
+        Tip: Progress saves locally in Safari on this device. Use <strong>Backup / Restore Save Code</strong> in Parent Settings before clearing Safari data.
+      </p>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'alaynas_brainy_quest_v1';
     const TIMER_SECONDS = 45;
@@ -529,6 +621,56 @@
       ]
     };
 
+    function buildCatStudySvgDataUri() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fb7185" />
+              <stop offset="100%" stop-color="#fb923c" />
+            </linearGradient>
+          </defs>
+          <rect width="180" height="180" rx="40" fill="url(#bg)" />
+          <circle cx="90" cy="86" r="56" fill="#fffaf5" opacity="0.22" />
+          <!-- Cat ears -->
+          <polygon points="48,74 38,32 76,56" fill="#fff7ed" />
+          <polygon points="132,74 142,32 104,56" fill="#fff7ed" />
+          <polygon points="52,68 46,43 70,58" fill="#fbcfe8" />
+          <polygon points="128,68 134,43 110,58" fill="#fbcfe8" />
+          <!-- Cat head -->
+          <ellipse cx="90" cy="88" rx="48" ry="40" fill="#fff7ed" />
+          <!-- Eyes -->
+          <circle cx="72" cy="84" r="6.5" fill="#292524" />
+          <circle cx="108" cy="84" r="6.5" fill="#292524" />
+          <circle cx="70" cy="81.5" r="2.2" fill="#ffffff" />
+          <circle cx="106" cy="81.5" r="2.2" fill="#ffffff" />
+          <!-- Nose & smile -->
+          <polygon points="90,92 85,98 95,98" fill="#fb7185" />
+          <path d="M80 103 Q85 109 90 102 Q95 109 100 103" fill="none" stroke="#57534e" stroke-width="3" stroke-linecap="round" />
+          <!-- Whiskers -->
+          <line x1="44" y1="90" x2="63" y2="93" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="44" y1="100" x2="63" y2="99" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="136" y1="90" x2="117" y2="93" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="136" y1="100" x2="117" y2="99" stroke="#78716c" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Open book -->
+          <path d="M36 132 Q63 122 90 132 L90 156 Q63 147 36 156 Z" fill="#ffffff" stroke="#fdba74" stroke-width="2.5" />
+          <path d="M144 132 Q117 122 90 132 L90 156 Q117 147 144 156 Z" fill="#fef3c7" stroke="#fdba74" stroke-width="2.5" />
+          <line x1="90" y1="132" x2="90" y2="156" stroke="#f97316" stroke-width="2.5" />
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
+
+    function applyCatAppIcons() {
+      const dataUri = buildCatStudySvgDataUri();
+      const fav = document.getElementById('faviconLink');
+      const apple = document.getElementById('appleTouchIconLink');
+      const preview = document.getElementById('iconInfoPreview');
+      if (fav) fav.href = dataUri;
+      if (apple) apple.href = dataUri;
+      if (preview) preview.src = dataUri;
+    }
+
     function defaultState() {
       const unlocks = {};
       SUBJECTS.forEach(s => {
@@ -552,6 +694,7 @@
     let timerInterval = null;
     let soundEnabled = true;
     let synth = null;
+    let recoveryExpectedAnswer = null;
 
     function loadState() {
       try {
@@ -559,7 +702,12 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         const def = defaultState();
-        return { ...def, ...parsed, unlocks: { ...def.unlocks, ...(parsed.unlocks || {}) } };
+        return {
+          ...def,
+          ...parsed,
+          parentPin: /^\d{4}$/.test(String(parsed.parentPin || '')) ? String(parsed.parentPin) : '1234',
+          unlocks: { ...def.unlocks, ...(parsed.unlocks || {}) }
+        };
       } catch {
         return defaultState();
       }
@@ -963,11 +1111,97 @@
       modal.classList.remove('flex');
     }
 
+    function openIconInfoModal() {
+      applyCatAppIcons();
+      const modal = document.getElementById('iconInfoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeIconInfoModal() {
+      const modal = document.getElementById('iconInfoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function generateRecoveryMath() {
+      const mode = Math.floor(Math.random() * 3);
+      let prompt = '';
+      if (mode === 0) {
+        const a = Math.floor(Math.random() * 9) + 12;
+        const b = Math.floor(Math.random() * 5) + 3;
+        recoveryExpectedAnswer = a * b;
+        prompt = `${a} × ${b} = ?`;
+      } else if (mode === 1) {
+        const a = Math.floor(Math.random() * 40) + 35;
+        const b = Math.floor(Math.random() * 30) + 18;
+        recoveryExpectedAnswer = a + b;
+        prompt = `${a} + ${b} = ?`;
+      } else {
+        const a = Math.floor(Math.random() * 40) + 70;
+        const b = Math.floor(Math.random() * 25) + 15;
+        recoveryExpectedAnswer = a - b;
+        prompt = `${a} − ${b} = ?`;
+      }
+      document.getElementById('recoveryMathPrompt').textContent = prompt;
+      document.getElementById('inputRecoveryAnswer').value = '';
+      document.getElementById('recoveryFeedback').textContent = '';
+    }
+
+    function openPinRecovery() {
+      document.getElementById('pinGateSection').classList.add('hidden');
+      document.getElementById('settingsContent').classList.add('hidden');
+      document.getElementById('pinRecoverySection').classList.remove('hidden');
+      document.getElementById('recoveryMathStep').classList.remove('hidden');
+      document.getElementById('recoverySetPinStep').classList.add('hidden');
+      document.getElementById('inputRecoveryNewPin').value = '';
+      document.getElementById('inputRecoveryConfirmPin').value = '';
+      generateRecoveryMath();
+    }
+
+    function backToPinGate() {
+      document.getElementById('pinRecoverySection').classList.add('hidden');
+      document.getElementById('pinGateSection').classList.remove('hidden');
+      document.getElementById('pinErrorText').textContent = '';
+    }
+
+    function verifyRecoveryMath() {
+      const raw = document.getElementById('inputRecoveryAnswer').value.trim();
+      const val = parseInt(raw, 10);
+      if (Number.isNaN(val) || val !== recoveryExpectedAnswer) {
+        document.getElementById('recoveryFeedback').textContent = 'Not quite — try again or tap refresh for a new check.';
+        return;
+      }
+      document.getElementById('recoveryFeedback').textContent = '';
+      document.getElementById('recoveryMathStep').classList.add('hidden');
+      document.getElementById('recoverySetPinStep').classList.remove('hidden');
+      document.getElementById('inputRecoveryNewPin').focus();
+    }
+
+    function saveRecoveredPin() {
+      const newPin = document.getElementById('inputRecoveryNewPin').value.trim();
+      const confirmPin = document.getElementById('inputRecoveryConfirmPin').value.trim();
+      if (!/^\d{4}$/.test(newPin)) {
+        document.getElementById('recoveryFeedback').textContent = 'PIN must be exactly 4 digits.';
+        return;
+      }
+      if (newPin !== confirmPin) {
+        document.getElementById('recoveryFeedback').textContent = 'PINs do not match.';
+        return;
+      }
+      state.parentPin = newPin;
+      saveState();
+      document.getElementById('pinRecoverySection').classList.add('hidden');
+      document.getElementById('settingsContent').classList.remove('hidden');
+      document.getElementById('settingsFeedback').textContent = 'New Parent PIN set and saved!';
+    }
+
     function openSettingsModal() {
       renderAvatarGrids();
       document.getElementById('inputPinAttempt').value = '';
       document.getElementById('pinErrorText').textContent = '';
       document.getElementById('pinGateSection').classList.remove('hidden');
+      document.getElementById('pinRecoverySection').classList.add('hidden');
       document.getElementById('settingsContent').classList.add('hidden');
       document.getElementById('inputPrizeName').value = state.prizeName;
       document.getElementById('inputPrizeGoal').value = state.prizeGoal;
@@ -983,10 +1217,11 @@
       const attempt = document.getElementById('inputPinAttempt').value.trim();
       if (attempt === (state.parentPin || '1234')) {
         document.getElementById('pinGateSection').classList.add('hidden');
+        document.getElementById('pinRecoverySection').classList.add('hidden');
         document.getElementById('settingsContent').classList.remove('hidden');
         document.getElementById('pinErrorText').textContent = '';
       } else {
-        document.getElementById('pinErrorText').textContent = 'Incorrect PIN. Please try again.';
+        document.getElementById('pinErrorText').textContent = 'Incorrect PIN. Please try again or tap Forgot PIN?.';
         document.getElementById('inputPinAttempt').value = '';
       }
     }
@@ -1044,7 +1279,13 @@
       try {
         const raw = document.getElementById('saveCodeBox').value.trim();
         const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        state = { ...defaultState(), ...parsed };
+        const def = defaultState();
+        state = {
+          ...def,
+          ...parsed,
+          parentPin: /^\d{4}$/.test(String(parsed.parentPin || '')) ? String(parsed.parentPin) : state.parentPin || '1234',
+          unlocks: { ...def.unlocks, ...(parsed.unlocks || {}) }
+        };
         saveState();
         renderDashboard();
         document.getElementById('settingsFeedback').textContent = 'Progress restored!';
@@ -1054,12 +1295,14 @@
     }
 
     function resetAllProgress() {
-      state = defaultState();
+      const currentPin = state.parentPin || '1234';
+      state = { ...defaultState(), parentPin: currentPin };
       saveState();
       renderDashboard();
       closeSettingsModal();
     }
 
+    applyCatAppIcons();
     renderDashboard();
   </script>
 </body>
